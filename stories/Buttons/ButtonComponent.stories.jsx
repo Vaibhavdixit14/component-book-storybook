@@ -54,7 +54,7 @@ export const AllStates = {
     <div className="flex flex-col gap-6 p-4">
       {VARIANTS.map((variant) => (
         <div key={variant} className="flex flex-col gap-2">
-          <span className="text-xs uppercase tracking-wide text-neutral-400">
+          <span className="text-(length:--font-size-sm)/(--font-line-height-sm) uppercase tracking-wide text-(--text-tertiary)">
             {variant}
           </span>
           <div className="flex flex-wrap items-center gap-3">

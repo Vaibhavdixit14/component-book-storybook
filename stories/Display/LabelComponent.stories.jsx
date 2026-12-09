@@ -19,7 +19,7 @@ export const Active = { args: { active: true } };
 export const TabRow = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="flex gap-6 border-b border-white/10 p-4">
+    <div className="flex gap-6 border-b border-(--border-default) p-4">
       <LabelComponent active onClick={() => {}}>Overview</LabelComponent>
       <LabelComponent onClick={() => {}}>Usage</LabelComponent>
       <LabelComponent onClick={() => {}}>Settings</LabelComponent>
