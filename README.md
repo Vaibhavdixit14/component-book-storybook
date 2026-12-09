@@ -1,6 +1,6 @@
 # component-book-storybook
 
-A **Storybook gallery** for the [`component-book`](https://github.com/zujonow/component-book) design system — a designer-facing catalog of every shared component in all of its states, with a live **Controls** panel and a **brand toolbar** (VideoSDK ↔ Zero Runtime).
+A **Storybook gallery** for the [`component-book`](https://github.com/zujonow/component-book) design system — a designer-facing catalog of the shared components the dashboard uses, in all of their states, with a live **Controls** panel and a **brand toolbar** (VideoSDK ↔ Zero Runtime).
 
 It is a standalone app (kept out of the `component-book` repo so the library ships no Storybook/build deps). It renders the library exactly like the dashboard does — **Next.js 16 + React 19 + Tailwind v4 + `transpilePackages`** — so what designers see matches production.
 
@@ -19,15 +19,15 @@ npm run build-storybook   # static build → storybook-static/
 
 ## How it's wired
 
-- **`package.json`** depends on the library by release tag: `"component-book": "github:zujonow/component-book#v0.1.12"`.
+- **`package.json`** depends on the library by release tag: `"component-book": "github:zujonow/component-book#v0.1.72"`.
 - **`next.config.js`** — `transpilePackages: ["component-book"]` compiles the library's raw JSX (the same mechanism the dashboard uses).
 - **`postcss.config.js`** — Tailwind v4 via `@tailwindcss/postcss`.
-- **`.storybook/preview.jsx`** — imports `component-book/styles` + `runtime-overrides`, forces `.dark` on `<html>`, wraps every story in `<ComponentBookProvider>`, and exposes the **Brand** toolbar (`videosdk` / `zeroruntime`).
+- **`.storybook/preview.jsx`** — imports `component-book/styles`, forces `.dark` on `<html>`, wraps every story in `<ComponentBookProvider>`, and exposes the **Brand** toolbar (`videosdk` / `zeroruntime`). The provider sets `data-brand` on `<html>`, which switches the token theme (colours, font, radius).
 - **`styles/globals.css`** — a small Tailwind root with `@source "../stories/**"` so utility classes used in story layout wrappers are generated. (Component styling itself comes from `component-book/styles`.)
 
 ## Adding a story
 
-When a new component is added to `component-book`, add a story next to its category in `stories/`:
+Only components the dashboard (`zn-dashboard-website`) actually imports from `component-book` get a story. When the dashboard starts using a new one, add a story next to its category in `stories/`; when it stops using one, delete the story.
 
 ```jsx
 import { MyComponent } from "component-book";
@@ -44,7 +44,7 @@ export const Default = {};
 export const Disabled = { args: { disabled: true } };
 ```
 
-Prop references live in **`COMPONENT_BOOK.md`** (auto-copied into this repo on install). Keep story-wrapper styling to standard Tailwind utilities; the component's own classes come from the library.
+Prop references live in **`COMPONENT_BOOK.md`** (auto-copied into this repo on install). For story-wrapper styling use layout utilities plus the library's tokens (`text-(--text-tertiary)`, `bg-(--bg-hover)`, `text-(length:--font-size-sm)/(--font-line-height-sm)`), never hex or raw palette classes.
 
 ## Developing against unreleased component changes
 

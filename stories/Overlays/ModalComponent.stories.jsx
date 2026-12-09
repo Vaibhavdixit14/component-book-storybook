@@ -28,7 +28,7 @@ export default {
           primaryAction={{ label: "Send invite", onClick: () => setOpen(false) }}
           secondaryAction={{ label: "Cancel", onClick: () => setOpen(false), type: "secondary" }}
         >
-          <p className="py-2 text-sm text-neutral-300">
+          <p className="py-2 text-(length:--font-size-base)/(--font-line-height-base) text-(--text-secondary)">
             Enter an email address to invite a new member to the team.
           </p>
         </ModalComponent>

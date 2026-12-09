@@ -1,6 +1,6 @@
 import { AvatarComponent } from "component-book";
 
-const SIZES = ["small", "default", "large", "medLarge", "extraLarge"];
+const SIZES = ["xs", "small", "default", "large", "medLarge", "extraLarge"];
 
 export default {
   title: "Display/AvatarComponent",
@@ -30,7 +30,7 @@ export const AllSizes = {
       {SIZES.map((size) => (
         <div key={size} className="flex flex-col items-center gap-2">
           <AvatarComponent name="Ada Lovelace" size={size} />
-          <span className="text-xs text-neutral-400">{size}</span>
+          <span className="text-(length:--font-size-sm)/(--font-line-height-sm) text-(--text-tertiary)">{size}</span>
         </div>
       ))}
     </div>

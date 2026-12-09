@@ -41,7 +41,7 @@ export const AllStatuses = {
       {STATUSES.map((status) => (
         <div key={status} className="flex flex-col items-center gap-2">
           <RuntimeOrb status={status} size={96} />
-          <span className="text-xs uppercase tracking-wide text-neutral-400">
+          <span className="text-(length:--font-size-sm)/(--font-line-height-sm) uppercase tracking-wide text-(--text-tertiary)">
             {status}
           </span>
         </div>

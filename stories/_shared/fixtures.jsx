@@ -54,13 +54,6 @@ export const dropdownItems = [
 ];
 
 // Sample table data for the composed Data Table story.
-export const tableColumns = ["Name", "Status", "Region", "Created"];
-export const tableRowsData = [
-  { name: "prod-meeting-01", status: "Active", region: "us-east", created: "2026-05-01" },
-  { name: "vod-render-22", status: "Queued", region: "ap-south", created: "2026-05-04" },
-  { name: "stream-live-09", status: "Failed", region: "eu-central", created: "2026-05-09" },
-];
-
 /**
  * Renders a story body that needs local state. Usage:
  *   render: () => <Stateful initial={false}>{(val, set) => <Switch enabled={val} onConfirmChange={set} />}</Stateful>

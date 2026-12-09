@@ -128,7 +128,7 @@ export const AllStates = {
     <div className="flex flex-col gap-6 p-4">
       {ORIENTATIONS.map((orientation) => (
         <div key={orientation} className="flex flex-col gap-2">
-          <span className="text-xs uppercase tracking-wide text-neutral-400">
+          <span className="text-(length:--font-size-sm)/(--font-line-height-sm) uppercase tracking-wide text-(--text-tertiary)">
             {orientation}
           </span>
           <ButtonGroup orientation={orientation}>

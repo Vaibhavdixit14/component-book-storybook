@@ -31,7 +31,7 @@ export default {
             </div>
           )}
         >
-          <p className="text-sm text-neutral-300">Sidebar body content goes here.</p>
+          <p className="text-(length:--font-size-base)/(--font-line-height-base) text-(--text-secondary)">Sidebar body content goes here.</p>
         </SideBarComponent>
       </div>
     );

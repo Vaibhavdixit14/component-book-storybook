@@ -7,7 +7,7 @@ export default {
   argTypes: { value: { control: "text" } },
   args: { value: "sk_live_3f9a8b7c6d5e4f3a2b1c" },
   render: (args) => (
-    <div className="flex items-center gap-2 rounded-md bg-white/5 px-3 py-2 font-mono text-sm text-neutral-200">
+    <div className="flex items-center gap-2 rounded-md bg-(--bg-hover) px-3 py-2 font-mono text-(length:--font-size-base)/(--font-line-height-base) text-(--text-secondary)">
       <span>{args.value}</span>
       <Copy {...args} />
     </div>

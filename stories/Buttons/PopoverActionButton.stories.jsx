@@ -15,7 +15,7 @@ export default {
   },
   args: { label: "Edit", danger: false, disabled: false, marginBottomShow: true },
   render: (args) => (
-    <div className="w-48 rounded-lg bg-white/5 p-1">
+    <div className="w-48 rounded-lg bg-(--bg-hover) p-1">
       <PopoverActionButton {...args} icon={icons.Pencil} />
     </div>
   ),
@@ -28,7 +28,7 @@ export const Disabled = { args: { disabled: true } };
 export const Menu = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="w-48 rounded-lg bg-white/5 p-1">
+    <div className="w-48 rounded-lg bg-(--bg-hover) p-1">
       <PopoverActionButton label="Edit" icon={icons.Pencil} onClick={() => {}} />
       <PopoverActionButton label="Settings" icon={icons.Settings} onClick={() => {}} />
       <PopoverActionButton label="Delete" icon={icons.Trash2} danger onClick={() => {}} />
