@@ -19,7 +19,6 @@ npm install
 ```tsx
 // app/layout.tsx
 import "component-book/styles";
-import "component-book/styles/runtime-overrides";
 import { ComponentBookProvider } from "component-book";
 
 export default function RootLayout({ children }) {
@@ -41,9 +40,9 @@ export default function RootLayout({ children }) {
 import { ButtonComponent, InputComponent, toastMessage } from "component-book";
 ```
 
-## Exported components (50)
+## Exported components (48)
 
-ActionConfirmModal, AvatarComponent, ButtonComponent, CheckboxGroupCards, CheckboxGroupComponent, Chip, Copy, DatePickerDemo, DeprecationNotice, Dropdown, DropdownButton, FilterCalendar, FilterCheckbox, FilterComponent, FilterDateRange, FilterInput, FilterRadio, FilterSelect, FilterValueDropdown, FormLabelComponent, HeaderDetaills, IconButtonComponent, InputComponent, JsonEditor, LabelComponent, ModalComponent, NewBadgeComponent, NoData, Notification, PhoneInput, PlayerComponent, PopoverActionButton, PopoverComponent, RadioGroupCards, RadioGroupComponent, RangeSliderComponent, SectionHeader, SelectCheckbox, SelectComponent, SideBarComponent, Stepper, SwitchComponent, TabComponent, TagChip, ToogleSwitch, ToogleSwitchItem, ToolTipComponent, TriggerWrapper, VideoPlayer, toastMessage, MainTableContainer, NoDataTable, Table, TableBody, TableFooter, TableHeader, TableRow, TableV2, createSelectColumn, Checkbox, SidebarContext, Link, ComponentBookProvider, useComponentBook, theme utilities.
+ActionConfirmModal, AvatarComponent, BulkActionBar, ButtonComponent, CheckboxGroupCards, CheckboxGroupComponent, Chip, ColumnManager, Copy, DatePickerDemo, DeprecationNotice, Dropdown, DropdownButton, FilterCalendar, FilterCheckbox, FilterComponent, FilterDateRange, FilterInput, FilterRadio, FilterSelect, FilterValueDropdown, FormLabelComponent, HeaderDetaills, IconButtonComponent, InputComponent, JsonEditor, LabelComponent, ModalComponent, NewBadgeComponent, NoData, Notification, PhoneInput, PlayerComponent, PopoverActionButton, PopoverComponent, RadioGroupCards, RadioGroupComponent, RangeSliderComponent, SectionHeader, SelectCheckbox, SelectComponent, SideBarComponent, StatCard, StatCardGroup, Stepper, SwitchComponent, TabComponent, TagChip, ToogleSwitch, ToogleSwitchItem, ToolTipComponent, TriggerWrapper, VideoPlayer, toastMessage, TableV2, createSelectColumn, SortHeader, Checkbox, SidebarContext, Link, ComponentBookProvider, useComponentBook, theme utilities.
 
 ---
 
@@ -77,14 +76,29 @@ Props:
 
 - `src` (string | undefined): Image URL. If missing, shows initial from `name`.
 - `name` (string | undefined): Used for initials and `alt`.
-- `size` ("small" | "default" | "large" | "medLarge" | "extraLarge"): Default `default`.
-- `type` ("round" | "square"): Default `round`. Square uses size-specific radius.
+- `size` ("xs" | "small" | "default" | "large" | "medLarge" | "extraLarge"): Default `default` (24 / 32 / 40 / 48 / 60 / 80px).
+- `type` ("round" | "square"): Default `round`. Square uses `--radius-fixed-sm` (4px in both brands).
 - `displayType` ("primary" | "secondary"): Default `primary`.
 - `showHoverIcon` (boolean): Default `false`, shows pencil overlay on hover.
 - `onClick` (function | undefined): If present, cursor becomes pointer.
 - `className` (string | undefined).
   State: none.
 
+### BulkActionBar
+
+File: `components/v1/BulkActionBar.jsx`
+Props:
+
+- `count` (number): Rows ticked on the table. The bar renders nothing when this is 0 and `allMatching` is false.
+- `totalMatching` (number | undefined): Rows matching the current filters, for the "Select all N matching" link.
+- `allMatching` (boolean): Default `false`. When true the bar shows `totalMatching` as selected and hides the link.
+- `onSelectAllMatching` (function | undefined): Shows the "Select all N matching" link when set and `totalMatching > count`.
+- `onClear` (function | undefined): Shows the X button that clears the selection.
+- `children` (node | undefined): Action buttons (e.g. Copy IDs, Export).
+- `className` (string | undefined): Use it to position the bar, e.g. `absolute bottom-4 left-1/2 -translate-x-1/2`.
+  State: none.
+
+- The "Select all N matching" link uses the theme primary colour (`text-primary`).
 ### ButtonComponent
 
 File: `components/v1/ButtonComponent.jsx`
@@ -198,6 +212,27 @@ Props:
 - `onClick` (function | undefined): Triggered on main area click.
 - `showCancel` (boolean): Default `true`.
   State: none.
+
+### ColumnManager
+
+File: `components/v1/ColumnManager.jsx`
+Props:
+
+- `columns` (array): `{ id, label, locked? }`. Locked columns are always shown, have no switch and can't be dragged.
+- Each row's show/hide control is the shared `SwitchComponent` (named "Show {label}").
+- `visibility` (object): `{ [id]: boolean }` — same shape as TanStack `columnVisibility`; a missing id is shown.
+- `order` (array | undefined): Column ids in display order (TanStack `columnOrder`). Defaults to `columns` order; ids missing from it go last.
+- `onChange` (function): `({ visibility, order }) => void`, called on every switch toggle or drop (no Apply).
+- `onReset` (function | undefined): Shows the "Reset to default" link when set.
+- `title` (string): Default `"Columns"`.
+- `hint` (string): Default `"Drag to reorder. Saved to your account only."`.
+- `hiddenLabel` (string): Default `"Hidden"`. Heading above switched-off columns.
+- `resetLabel` (string): Default `"Reset to default"`.
+- `trigger` (node | undefined): Custom trigger; defaults to an outlined icon button.
+- `align` ("start" | "center" | "end"): Default `"end"`.
+  Notes: Shown columns are drag-to-reorder (native HTML5 drag); hidden columns are listed under the `hiddenLabel` heading. Persisting the layout is up to the consumer.
+  State:
+- `open`, `dragId`.
 
 ### Copy
 
@@ -321,10 +356,15 @@ Props:
 - `selectedLabel` (string | node | undefined): Overrides auto-formatted range label on the chip.
 - `disableFutureDates` (boolean): Default `true`.
 - `disablePastDates` (boolean): Default `false`.
+- `minDate` (Date | number | string | undefined): Earliest selectable day, coerced with `new Date(+value)`. Earlier days are disabled, and the month/year dropdowns and arrows start at its month.
 - `includeTime` (boolean): Default `false`. Shows start/end time inputs for range mode.
 - `mode` ("range" | "single"): Default `"range"`. Single mode applies same ms for start and end.
+- `presets` (array | undefined): `{ value, label }`. When set, the popover opens on this list plus a final "Custom range…" row that switches to the calendar (with a Back button). Rows use the same styles as `Dropdown` menu items (pointer cursor, hover background, tick on the selected one). Omit it for the plain calendar.
+- `selectedPreset` (string | null | undefined): Ticked preset. When empty and `startDate`/`endDate` are set, "Custom range…" is ticked.
+- `onPresetSelect` (function | undefined): `(value) => void`; the popover closes right away (no Apply).
+- `customRangeLabel` (string): Default `"Custom range…"`.
   State:
-- `open`, `range`, `singleDay`, `startTime`, `endTime`.
+- `open`, `showCalendar`, `range`, `singleDay`, `startTime`, `endTime`.
 
 ### FilterCheckbox
 
@@ -404,6 +444,7 @@ Props:
 - `onApply` / `onCancel` (function): In single mode `onApply(value: string)`; in multi-field mode `onApply(values: object)` keyed by each field's `key`.
 - `fields` (array, optional): Enables multi-field mode. Each entry `{ key, label, placeholder?, type? }` renders one labeled input (e.g. `[{key:'min',label:'Min'},{key:'max',label:'Max'}]`). Omit for the default single input.
 - `values` (object, optional): Initial values for `fields` mode, keyed by field `key`.
+- `defaultOpen` (boolean): Default `false`. Opens the popover on mount (e.g. right after the filter is picked from a "More filters" menu).
   State:
 - `inputValue`, `fieldValues`, `open`.
 
@@ -567,6 +608,7 @@ Props:
 - `className` (string | undefined).
 - `autoClose` (number | undefined): Timeout in ms.
 - `isVisible` (boolean): Default `true`.
+- `inlineTitle` (boolean): Default `false`. Renders `title` and `message` on one line as "**Title:** message" (page banners, e.g. a live-call notice).
   State:
 - `show` (boolean).
 
@@ -757,6 +799,30 @@ Props:
 - `className` (string | undefined).
   State: none.
 
+### StatCard
+
+File: `components/v1/StatCard.jsx`
+Props:
+
+- `label` (node): Small grey title.
+- `value` (node): Main number, large and semibold.
+- `valueClassName` (string | undefined): Extra classes on the value (use `text-new-red-400!` for a bad value).
+- `change` (`{ label, tone }` | undefined): Pill next to the value, e.g. `{ label: "+8%", tone: "neutral" }`. `tone` is `"better"` (green), `"worse"` (red) or `"neutral"` (grey). Omit to hide.
+- `context` (node | undefined): Grey line under the value (e.g. "p95 3.1s · target 2s").
+- `onClick` (function | undefined): Makes the card a button with hover and focus styles (e.g. click to filter).
+- `disabled` (boolean): Default `false`. Dims the card and ignores clicks.
+- `className` (string | undefined).
+  State: none.
+
+### StatCardGroup
+
+File: `components/v1/StatCardGroup.jsx`
+Props:
+
+- `children` (node): `StatCard`s. Shown as one bordered strip, equal widths, split by dividers.
+- `className` (string | undefined).
+  State: none.
+
 ### SwitchComponent
 
 File: `components/v1/SwitchComponent.jsx`
@@ -770,6 +836,8 @@ Props:
 - `confirmOnToggle` (boolean): Default `false`.
 - `confirmConfig` (object): Includes `enable` and `disable` configurations for ModalComponent.
 - `showSeparator` (boolean): Default `true`.
+- `disabled` (boolean): Default `false`.
+- `ariaLabel` (string | undefined): Accessible name when there's no visible `name` (falls back to `name`).
   State:
 - `open`, `pendingValue`.
 
@@ -810,8 +878,9 @@ Props:
 
 - `state` ("default" | "active"): Default `"default"`.
 - `Icon` (React component | undefined).
-- `label` (string).
-- `onClick` (function).
+- `label` (string | undefined): Omit for an icon-only item (tighter padding).
+- `onClick` (function): Also fires on Enter / Space.
+- `tooltip` (string | undefined): Hover tooltip; the accessible name of an icon-only item. e.g. trace view switch: `<ToogleSwitchItem Icon={ListTree} tooltip="Tree" />`.
   State: none.
 
 ### ToolTipComponent
@@ -863,109 +932,9 @@ Function signature:
   State: none (delegates to `react-toastify`).
 
 
-## TableV1 (components/v1/TableV1)
-
-### MainTableContainer
-
-File: `components/v1/TableV1/MainTableContainer.jsx`
-Props:
-
-- `children` (node).
-- `extraClasses` (string | undefined).
-- `isFooter` (boolean): Default `true`.
-- `heightOffset` (number): Default `0`.
-  Notes:
-- Uses `SidebarContext` to adjust height based on announcements.
-  State: none.
-
-### Table
-
-File: `components/v1/TableV1/Table.js`
-Props:
-
-- `children` (node).
-- `height` (string | number | undefined): Inline `height`.
-- `isFooter` (boolean): Default `true`.
-  State: none.
-
-### TableHeader
-
-File: `components/v1/TableV1/TableHeader.js`
-Props:
-
-- `columns` (array): Items can be strings or objects.
-  Object shape:
-- `title` (string | node).
-- `icon` (node | undefined).
-- `onClick` (function | undefined).
-- `className` (string | undefined).
-- `style` (object | undefined): Supports `textAlign`.
-- `showZIndex` (boolean): Default `true`.
-  State: none.
-
-### TableBody
-
-File: `components/v1/TableV1/TableBody.js`
-Props:
-
-- `children` (node).
-- `isLoading` (boolean | undefined): Adds opacity.
-- `noDivider` (boolean): Default `false`.
-  State: none.
-
-### TableRow
-
-File: `components/v1/TableV1/TableRow.js`
-Props:
-
-- `columns` (array): Each item is an object with:
-- `text` (string | node).
-- `preActions` (array of components | undefined).
-- `actions` (array of components | undefined).
-- `textHref` (string | undefined).
-- `hrefTarget` (string | undefined).
-- `onTextClick` (function | undefined).
-- `center` (boolean | undefined).
-- `right` (boolean | undefined).
-- `textMono` (boolean | undefined).
-- `verticalAlign` (boolean | undefined).
-- `renderToolTip` (boolean | undefined).
-- `tooltipText` (string | node | undefined).
-- `audioPlayAction` (array of render fns | undefined).
-- `className` (string | undefined).
-- `style` (object | undefined).
-- `onClick` (function | undefined): Row click.
-- `onMouseEnterAction` / `onMouseLeaveAction` (function | undefined).
-  State:
-- `mouseOver` (boolean): Drives hover styles and text underline.
-
-### TableFooter
-
-File: `components/v1/TableV1/TableFooter.js`
-Props:
-
-- `isLoading` (boolean).
-- `response` (object): Expects `response.pageInfo.total` and `response.pageInfo.perPage`.
-- `state` (object): Uses `state.page` for current page.
-- `perPageRef` (ref): Wrapper ref for dropdown.
-- `perPageDropdownOpen` (boolean).
-- `setPerPageDropdownOpen` (function).
-- `dispatch` (function).
-- `actions` (object): `{ pageChange, perPageChange }` action type strings.
-  State: none (dropdown state is controlled by parent).
-
-### NoDataTable
-
-File: `components/v1/TableV1/NoDataTable.js`
-Props:
-
-- `columns` (array): Passed to `TableHeader`.
-- `message` (string | node | undefined).
-  State: none.
-
 ## TableV2 (components/v2/TableV2)
 
-One-stop TanStack-powered data table. Pass native TanStack `ColumnDef[]` + row JSON and get the full table — sticky header, styled rows, optional paginated footer. Replaces the manual TableV1 assembly (`MainTableContainer` + `Table` + `TableHeader` + `TableBody` + `TableRow` + `TableFooter`) for new work.
+One-stop TanStack-powered data table. Pass native TanStack `ColumnDef[]` + row JSON and get the full table — sticky header, styled rows, optional paginated footer.
 
 ### TableV2
 
@@ -1016,6 +985,8 @@ Presentation props (everything else spreads into `useReactTable`):
 - `isLoading` (bool) + `skeletonRows` (number, default 8): Skeleton rows while loading.
 - `emptyState` (node or `{ icon, title, message }`): Zero-row state. Defaults to "No records found".
 - `onRowClick` (`(row) => void`): Row click handler; adds pointer cursor.
+- `renderSubComponent` (`({ row }) => node`): Detail content drawn in a full-width row under each **expanded** row (the row and its details share one divider). Expansion is plain TanStack state, passed through like any option — see "Expandable rows" below.
+- `getRowProps` (`(row) => ({ className, ...attrs })`): Per-row `className` merged onto the body `<tr>`; any other key (e.g. `data-expired`) is spread onto it.
 - `className` (string): Extra classes on the outer container.
 
 Height & scrolling: by default the table is normal-flow — it grows to fit its rows and stacks cleanly with other content. To make the body scroll in limited space, give it a **bounded height from the outside** and let it fill that space (header stays pinned, footer stays fixed). No pixel prop, so it adapts to any screen:
@@ -1040,6 +1011,25 @@ Column conventions:
 - `meta.align`: `'left' | 'center' | 'right'` cell + header alignment.
 - `meta.headerClassName` / `meta.cellClassName`: extra classes per column.
 - `size`: fixed px width for that column. When EVERY column has a `size`, the table gets `min-width = total` and scrolls horizontally inside its container; otherwise it always fits the container width.
+
+Expandable rows: pass `renderSubComponent` plus TanStack's expansion options. With server pagination, merge `expanded` into the `state` from `buildServerPaginationProps` rather than replacing it:
+
+```jsx
+const [expanded, setExpanded] = useState({});
+
+<TableV2
+  columns={columns}
+  data={rows}
+  getRowId={(r) => r.id}
+  getRowCanExpand={() => true}
+  onRowClick={(row) => setExpanded(row.getIsExpanded() ? {} : { [row.id]: true })} // one open at a time
+  renderSubComponent={({ row }) => <Details item={row.original} />}
+  state={{ expanded }}
+  onExpandedChange={setExpanded}
+/>
+```
+
+Use `row.getIsExpanded()` in a column cell for a chevron. No `getExpandedRowModel` is needed — that is for nested `subRows`, not a detail panel.
 
 Selection: add `createSelectColumn()` to your columns and set `enableRowSelection` (plus `state.rowSelection` + `onRowSelectionChange` to control it). The footer count reads from the table instance automatically.
 
@@ -1070,3 +1060,46 @@ TanStack re-exports from the package root: `flexRender`, `createColumnHelper`, `
 File: `components/v2/TableV2/selectColumn.jsx`
 
 `createSelectColumn(overrides?)` returns a standard TanStack columnDef (`id: "select"`, `size: 40`) rendering header/row checkboxes wired to TanStack's selection APIs. Pass `overrides` to change any columnDef field.
+
+### SortHeader
+
+File: `components/v2/TableV2/SortHeader.jsx`
+
+Clickable header for server-side sorting. Sorted column: white label + direction arrow; others: muted label + neutral up/down icon.
+
+| Prop | Type | Default | Notes |
+|------|------|---------|-------|
+| `label` | node | — | Header text |
+| `sorted` | `"asc" \| "desc" \| false` | `false` | Current direction for this column |
+| `onClick` | `() => void` | — | Toggle sort (the caller owns sort state) |
+| `className` | string | — | Extra classes on the button |
+
+```jsx
+import { SortHeader } from "component-book";
+
+{
+  accessorKey: "duration",
+  header: () => (
+    <SortHeader
+      label="Duration"
+      sorted={sort.by === "duration" && sort.order}
+      onClick={() => onSort("duration")}
+    />
+  ),
+  meta: { align: "right" },
+}
+```
+
+### Badge
+
+File: `components/ui/badge.jsx` (also exports `badgeVariants`)
+
+| Prop | Type | Default | Notes |
+|------|------|---------|-------|
+| `variant` | `default` \| `secondary` \| `info` \| `warning` \| `negative` \| `neutral` \| `outline` \| `positive` \| `white` \| `muted` \| `*Outline` \| `primaryWhiteLine` | `default` | Colour |
+| `size` | `default` \| `tag` | `default` | `tag`: small uppercase type tag (SESSION, TURN, LLM) |
+| `dot` | `true` \| `"after"` | — | Status dot before (or after) the label |
+| `asChild` | boolean | `false` | Render through Radix Slot |
+
+Common uses: status — Closed `neutral`, Running `positive` + `dot`, Failed `negative`; log level — Info `info`, Debug `neutral`, Warn `warning`, Error `negative`; score result — Pass `positive`, Partial `warning`, Fail `negative`; span type — `<Badge size="tag" variant="muted">LLM</Badge>` (`negative` for a failed span).
+
