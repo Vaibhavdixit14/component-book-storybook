@@ -189,7 +189,7 @@ Props:
 - `onChange` (function): `(newValues: string[]) => void` — toggles the clicked option in/out of the array.
 - `name` (string | undefined): Optional group heading above the list.
 - `containerClass` (string): Default `""`. Wrapper around the whole group.
-- `isInfo` (boolean): Default `false`. When `name` is a string, uses muted info label styles (`text-new-neutral-400`, `text-new-sm`).
+- `isInfo` (boolean): Default `false`. When `name` is a string, uses muted info label styles (`text-(--text-tertiary)`, 12px).
 - `optionClass` (string): Default `""`. Classes on the flex container that wraps all options (e.g. `flex-col gap-2` for a vertical stack).
 - `disabled` (boolean): Default `false`. Disables every option in the group.
 
@@ -300,8 +300,8 @@ Props:
 - `header` (node | undefined): Content above the item list.
 - `footer` (node | undefined): Content below the item list.
 - `showArrow` (boolean): Default `false`. When `true`, renders a Radix `DropdownMenu.Arrow` (tooltip-style layered border + fill) and uses `overflow-visible` on the panel so the caret is not clipped. Opt-in only — existing menus are unchanged unless this prop is set.
-- `arrowFillClassName` (string): Default `"fill-new-neutral-900"`. Inner arrow fill (Tailwind class).
-- `arrowBorderClassName` (string): Default `"fill-new-neutral-800"`. Outer arrow stroke/border (Tailwind class).
+- `arrowFillClassName` (string): Default `"fill-(--bg-surface-raised)"`. Inner arrow fill (Tailwind class).
+- `arrowBorderClassName` (string): Default `"fill-(--border-subtle)"`. Outer arrow stroke/border (Tailwind class).
   Notes: For custom panels (e.g. feedback form), pass `items={[]}` and put the form in `header` / `footer`; hide the empty item list with `contentClassName` such as `[&>div.overflow-y-auto]:hidden`. Pair `showArrow` with `side` / `align` / `sideOffset` so the caret points at the trigger (e.g. `side="bottom"`, `align="end"`).
   State:
 - `internalSelected` (Set), `query` (string), `hoveredItemId` (string | number | null).
@@ -806,7 +806,7 @@ Props:
 
 - `label` (node): Small grey title.
 - `value` (node): Main number, large and semibold.
-- `valueClassName` (string | undefined): Extra classes on the value (use `text-new-red-400!` for a bad value).
+- `valueClassName` (string | undefined): Extra classes on the value (use `text-(--text-danger)!` for a bad value).
 - `change` (`{ label, tone }` | undefined): Pill next to the value, e.g. `{ label: "+8%", tone: "neutral" }`. `tone` is `"better"` (green), `"worse"` (red) or `"neutral"` (grey). Omit to hide.
 - `context` (node | undefined): Grey line under the value (e.g. "p95 3.1s · target 2s").
 - `onClick` (function | undefined): Makes the card a button with hover and focus styles (e.g. click to filter).
@@ -1042,8 +1042,8 @@ Sticky / pinned column: keep a column fixed while the rest scrolls sideways by s
   size: 90,
   meta: {
     align: "right",
-    headerClassName: "sticky right-0 z-20 bg-new-neutral-900",
-    cellClassName: "sticky right-0 z-10 bg-new-neutral-900 border-l border-new-neutral-800",
+    headerClassName: "sticky right-0 z-20 bg-(--bg-canvas)",
+    cellClassName: "sticky right-0 z-10 bg-(--bg-canvas) border-l border-(--border-subtle)",
   },
   cell: () => <RowActions />,
 }
