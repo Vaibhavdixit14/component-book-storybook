@@ -12,8 +12,9 @@ export default {
     variant: { control: "radio", options: ["purple", "grey"] },
     showContainer: { control: "boolean" },
     showRightValue: { control: "boolean" },
+    ariaLabel: { control: "text" },
   },
-  args: { name: "Participants", min: 1, max: 25, variant: "purple", showContainer: true },
+  args: { name: "Participants", ariaLabel: "Participants", min: 1, max: 25, variant: "purple", showContainer: true },
   render: (args) => {
     const [value, setValue] = useState(8);
     return (
@@ -21,7 +22,7 @@ export default {
         <RangeSliderComponent
           {...args}
           value={value}
-          onChange={(e) => setValue(Number(e.target.value))}
+          onValueChange={setValue}
           rightValue={value}
         />
       </div>
