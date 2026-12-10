@@ -47,3 +47,11 @@ export const Disabled = { args: { disabled: true } };
 export const Loading = { args: { isLoading: true } };
 export const Search = { args: { type: "searchComp", label: undefined, placeholder: "Search...", RightIcon: icons.Search } };
 export const Textarea = { args: { type: "textarea", placeholder: "Write a description" } };
+export const DisabledWithCopy = {
+  args: { disabled: true, showCopy: true, label: "API key", labelMessage: undefined, message: undefined },
+  render: (args) => (
+    <div className="w-[360px] p-4">
+      <InputComponent {...args} value="sk_live_3f9a8b7c6d5e4f3a2b1c" onChange={() => {}} />
+    </div>
+  ),
+};
