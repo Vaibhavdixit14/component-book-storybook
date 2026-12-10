@@ -36,13 +36,15 @@ export default function RootLayout({ children }) {
 
 **Brands:** `theme={{ brand: "videosdk" }}` (purple, rounded) or `theme={{ brand: "zeroruntime" }}` (blue, square corners). See `docs/THEMING.md` in the package.
 
+**Breadcrumb root:** pass `breadcrumbRoot={{ label: orgName, href }}` to `ComponentBookProvider` and every `HeaderComponent` starts its trail with it. Pages pass only the levels between the org and the current page (the current page is the heading, never in the trail); every level ends with "/", and trails longer than 4 levels collapse the middle to "…".
+
 ```tsx
 import { ButtonComponent, InputComponent, toastMessage } from "component-book";
 ```
 
-## Exported components (48)
+## Exported components (51)
 
-ActionConfirmModal, AvatarComponent, BulkActionBar, ButtonComponent, CheckboxGroupCards, CheckboxGroupComponent, Chip, ColumnManager, Copy, DatePickerDemo, DeprecationNotice, Dropdown, DropdownButton, FilterCalendar, FilterCheckbox, FilterComponent, FilterDateRange, FilterInput, FilterRadio, FilterSelect, FilterValueDropdown, FormLabelComponent, HeaderDetaills, IconButtonComponent, InputComponent, JsonEditor, LabelComponent, ModalComponent, NewBadgeComponent, NoData, Notification, PhoneInput, PlayerComponent, PopoverActionButton, PopoverComponent, RadioGroupCards, RadioGroupComponent, RangeSliderComponent, SectionHeader, SelectCheckbox, SelectComponent, SideBarComponent, StatCard, StatCardGroup, Stepper, SwitchComponent, TabComponent, TagChip, ToogleSwitch, ToogleSwitchItem, ToolTipComponent, TriggerWrapper, VideoPlayer, toastMessage, TableV2, createSelectColumn, SortHeader, Checkbox, SidebarContext, Link, ComponentBookProvider, useComponentBook, theme utilities.
+ActionConfirmModal, AvatarComponent, BulkActionBar, ButtonComponent, CheckboxGroupCards, CheckboxGroupComponent, Chip, ColumnManager, Copy, DatePickerDemo, DeprecationNotice, Dropdown, DropdownButton, FilterCalendar, FilterCheckbox, FilterComponent, FilterDateRange, FilterInput, FilterRadio, FilterSelect, FilterValueDropdown, FormLabelComponent, HeaderDetaills, IconButtonComponent, InputComponent, JsonEditor, LabelComponent, ModalComponent, NewBadgeComponent, NoData, Notification, PhoneInput, PlayerComponent, PopoverActionButton, PopoverComponent, ProgressBar, RadioGroupCards, RadioGroupComponent, RangeSliderComponent, SectionHeader, SelectCheckbox, SelectComponent, SideBarComponent, Skeleton, SkeletonGroup, StatCard, StatCardGroup, Stepper, SwitchComponent, TabComponent, TagChip, ToogleSwitch, ToogleSwitchItem, ToolTipComponent, TriggerWrapper, VideoPlayer, toastMessage, TableV2, createSelectColumn, SortHeader, Checkbox, SidebarContext, Link, ComponentBookProvider, useComponentBook, theme utilities.
 
 ---
 
@@ -74,7 +76,7 @@ Props:
 File: `components/v1/AvatarComponent.jsx`
 Props:
 
-- `src` (string | undefined): Image URL. If missing, shows initial from `name`.
+- `src` (string | undefined): Image URL. If missing, shows the first letter of `name` (SemiBold, `U` when empty) as `role="img"` named by `name`.
 - `name` (string | undefined): Used for initials and `alt`.
 - `size` ("xs" | "small" | "default" | "large" | "medLarge" | "extraLarge"): Default `default` (24 / 32 / 40 / 48 / 60 / 80px).
 - `type` ("round" | "square"): Default `round`. Square uses `--radius-fixed-sm` (4px in both brands).
@@ -211,6 +213,7 @@ Props:
 - `onCancel` (function | undefined): Triggered on X icon click.
 - `onClick` (function | undefined): Triggered on main area click.
 - `showCancel` (boolean): Default `true`.
+- Keyboard: focusable `role="button"`; Enter/Space calls `onClick`, Backspace/Delete calls `onCancel` when a value is selected. Named `label: selectedLabel` when both are strings.
   State: none.
 
 ### ColumnManager
@@ -240,9 +243,12 @@ File: `components/v1/Copy.jsx`
 Props:
 
 - `value` (string): Text to be copied to clipboard. Default `""`.
+- `label` (string): Accessible name and tooltip text. Default `"Copy"` (e.g. `"Copy code"`, `"Copy API key"`).
 - `className` (string | undefined).
+- `iconClassName` (string | undefined).
+  Renders a 24×24 `<button>`; don't nest it inside another button or link.
   State:
-- `copied` (boolean): Toggles between `true` and `false` for 2 seconds after copying.
+- `copied` (boolean): `true` for 1.5 seconds after copying.
 - `open` (boolean): Controls the tooltip visibility.
 
 ### DatePickerDemo
@@ -520,8 +526,8 @@ Props:
 - `error` (boolean): Adds error styles.
 - `message` (string | undefined): Helper or error text.
 - `showClear` (boolean): Default `false`, shows clear button when value exists.
-- `showCopy` (boolean): Shows copy-to-clipboard button when value exists.
-- `label` (string | undefined): Optional label above input.
+- `showCopy` (boolean): Shows copy-to-clipboard button when value exists. Still clickable when the field is `disabled`; named `Copy <label>`.
+- `label` (string | undefined): Optional label above input, rendered as a `<label htmlFor>` linked to the field. Without a label, `placeholder` is used as the accessible name.
 - `labelClassName` (string | undefined): Additional classes for the label.
 - `mandatory` (boolean): Adds `*` to label.
 - `maxLength` (number | undefined).
@@ -554,6 +560,7 @@ Props:
 ### ModalComponent
 
 File: `components/v1/ModalComponent.jsx`
+500px wide, `radius-3xl`, `aria-modal`, close button named "Close".
 Props:
 
 - `open` (boolean): Controls visibility.
@@ -699,6 +706,8 @@ Props:
 - `radioGridClassname` (string | undefined): Layout classes for the radio list (default `flex flex-col`).
 - `gridGap` (string): Default `"gap-2"`. Gap utility for the radio list; override to change spacing (e.g. `"gap-3"`). Don't also put a `gap-*` in `radioGridClassname` or the two conflict.
 - `nameClassname` (string | undefined): Classes for the label row.
+- `ariaLabel` (string | undefined): Accessible group name. Without it the group is labelled by `name`.
+  Renders the options in a `role="radiogroup"`.
   State: none (uses internal `useId` for unique radio names).
 
 ### RangeSliderComponent
@@ -706,19 +715,39 @@ Props:
 File: `components/v1/RangeSliderComponent.jsx`
 Props:
 
-- `value` (number): Current value.
-- `onChange` (function): Native range input event — use `(e) => setValue(Number(e.target.value))`.
-- `name` (string | undefined): Optional label.
+- `value` (number[]): Current value, e.g. `[5]` (Radix slider).
+- `onValueChange` (function): Called with the new value array.
+- `name` (node | undefined): Optional label shown above the slider.
+- `ariaLabel` (string | undefined): Accessible name for the thumb. Falls back to `name` when it is a string; pass it when `name` is JSX.
 - `containerClass` (string): Default `""`.
 - `min` (number): Default `1`.
 - `max` (number): Default `25`.
-- `variant` ("purple" | "grey"): Default `purple`.
+- `step` (number): Default `1`.
+- `disabled` (boolean): Default `false`.
 - `showContainer` (boolean): Default `false`.
 - `leftIcon` (node | null).
 - `leftValue` (string | number | null).
 - `rightValue` (string | number | null).
 - `showRightValue` (boolean): Default `true`.
 - `paddingClass` (string): Default `"px-4 py-2"`.
+  State: none.
+
+### ProgressBar
+
+File: `components/v1/ProgressBar.jsx`
+Props:
+
+- `value` (number): Current value. Default `0`.
+- `max` (number): Default `100`.
+- `tone` ("brand" | "success" | "warning" | "danger"): Fill colour. Default `"brand"`.
+- `size` ("small" | "medium"): Track height 4px / 8px. Default `"small"`.
+- `label` (node | undefined): Text above the bar (Medium 12).
+- `showValue` (boolean): Show the value on the right of the label row. Default `false`.
+- `valueText` (string | undefined): Replaces the default `"NN%"` value text.
+- `helper` (node | undefined): Helper text under the bar.
+- `ariaLabel` (string | undefined): Accessible name when there is no string `label`.
+- `className`, `trackClassName` (string | undefined).
+  Renders `role="progressbar"` with `aria-valuenow/min/max`. Track uses `--control-track-off`.
   State: none.
 
 ### SectionHeader
@@ -760,7 +789,7 @@ Props:
 - `error` (boolean): Default `false`.
 - `message` (string | undefined).
 - `className` / `dropdownClassName` (string | undefined).
-- `label` (string | undefined).
+- `label` (string | undefined): Labels the trigger, which is a focusable `role="combobox"` (falls back to `placeholder` as its name).
 - `mandatory` (boolean): Default `false`. Adds `*`.
 - `align` ("start" | "center" | "end"): Default `"start"`.
 - `sideOffset` (number): Default `4`.
@@ -796,8 +825,24 @@ Props:
 - `activeIndex` (number): the currently selected step (0-based). Default `0`.
 - `onStepChange` (function): `(index) => void`, called when a step is clicked.
 - `scrollThreshold` (number): steps beyond this scroll horizontally. Default `8`.
+- Renders an `<ol>`; the active step's button has `aria-current="step"` and each step is named `Step N: label`.
 - `className` (string | undefined).
   State: none.
+
+### Skeleton / SkeletonGroup
+
+File: `components/v1/Skeleton.jsx`
+`Skeleton` props:
+
+- `shape` ("text" | "circle" | "rect"): 12px pill line / 40px circle / 120px block with `radius-lg`. Default `"text"`.
+- `className` (string | undefined): Override size, e.g. `w-24`, `h-8`.
+  Uses `--skeleton-base`, pulses (static with reduced motion), `aria-hidden`.
+
+`SkeletonGroup` props:
+
+- `label` (string): Screen-reader text. Default `"Loading…"`.
+- `className` (string | undefined), `children`.
+  Wrap a set of skeletons in one `SkeletonGroup` so it announces a single `role="status"`.
 
 ### StatCard
 
@@ -848,7 +893,9 @@ Props:
 
 - `children` (node): Typically multiple `LabelComponent` children.
   Behavior:
-- Clones `LabelComponent` children and sets `noBottomMargin` to `true`.
+- Renders a 46px tab bar (`bg-subtle`, `border-subtle` bottom line, padding 20, gap 24) with `role="tablist"`.
+- Clones `LabelComponent` children with `noBottomMargin`, `role="tab"` and `aria-selected` (from `active`).
+- Tabs: Medium 14, `text-secondary` → `text-primary` on hover/active, 2px `--nav-tab-indicator` underline.
   State: none.
 
 ### TagChip
