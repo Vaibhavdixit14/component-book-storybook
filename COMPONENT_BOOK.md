@@ -795,7 +795,7 @@ Props:
 - `mandatory` (boolean): Default `false`. Adds `*`.
 - `align` ("start" | "center" | "end"): Default `"start"`.
 - `sideOffset` (number): Default `4`.
-- `check` (boolean): Default `false`. Shows Check icon for selected item.
+- `check` (boolean): Default `true`. Marks the selected item with a check on the right; pass `false` to hide it.
 - `tickWithIcon` (boolean): Default `false`. With `check`, keeps an option's `icon` on the left and still shows the tick on the right for selected items.
 - `searchable` (boolean): Default `false`. Adds a search box to filter options by label.
   State:
