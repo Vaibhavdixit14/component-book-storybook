@@ -36,6 +36,8 @@ export default function RootLayout({ children }) {
 
 **Brands:** `theme={{ brand: "videosdk" }}` (purple, rounded) or `theme={{ brand: "zeroruntime" }}` (blue, square corners). See `docs/THEMING.md` in the package.
 
+**Disabled cursor:** `component-book/styles` gives every disabled control a not-allowed cursor: native `:disabled` elements (re-enabled for hover, since they never fire clicks), `aria-disabled="true"` and Radix `data-disabled`. No per-component `cursor-not-allowed` is needed.
+
 **Breadcrumb root:** pass `breadcrumbRoot={{ label: orgName, href }}` to `ComponentBookProvider` and every `HeaderComponent` starts its trail with it. Pages pass only the levels between the org and the current page (the current page is the heading, never in the trail); every level ends with "/", and trails longer than 4 levels collapse the middle to "…".
 
 ```tsx
