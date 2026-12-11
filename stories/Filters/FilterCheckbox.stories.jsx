@@ -3,7 +3,7 @@ import { FilterCheckbox, Chip } from "component-book";
 import { selectOptions } from "../_shared/fixtures.jsx";
 
 export default {
-  title: "Filters/FilterCheckbox",
+  title: "Filters/Filter Checkbox",
   component: FilterCheckbox,
   tags: ["autodocs"],
   argTypes: { label: { control: "text" } },

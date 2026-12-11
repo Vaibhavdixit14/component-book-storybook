@@ -2,7 +2,7 @@ import { useState } from "react";
 import { PhoneInput } from "component-book";
 
 export default {
-  title: "Inputs/PhoneInput",
+  title: "Inputs/Phone Input",
   component: PhoneInput,
   tags: ["autodocs"],
   argTypes: {

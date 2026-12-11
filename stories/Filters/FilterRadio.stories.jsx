@@ -3,7 +3,7 @@ import { FilterRadio, Chip } from "component-book";
 import { selectOptions } from "../_shared/fixtures.jsx";
 
 export default {
-  title: "Filters/FilterRadio",
+  title: "Filters/Filter Radio",
   component: FilterRadio,
   tags: ["autodocs"],
   argTypes: { label: { control: "text" } },

@@ -3,7 +3,7 @@ import { CheckboxGroupComponent } from "component-book";
 import { checkboxOptions } from "../_shared/fixtures.jsx";
 
 export default {
-  title: "Inputs/CheckboxGroupComponent",
+  title: "Inputs/Checkbox Group",
   component: CheckboxGroupComponent,
   tags: ["autodocs"],
   argTypes: {

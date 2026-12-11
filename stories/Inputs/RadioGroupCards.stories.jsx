@@ -8,7 +8,7 @@ const PLANS = [
 ];
 
 export default {
-  title: "Inputs/RadioGroupCards",
+  title: "Inputs/Radio Card Group",
   component: RadioGroupCards,
   tags: ["autodocs"],
   parameters: { controls: { disable: true } },

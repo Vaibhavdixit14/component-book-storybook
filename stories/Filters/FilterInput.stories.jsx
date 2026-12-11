@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FilterInput, Chip } from "component-book";
 
 export default {
-  title: "Filters/FilterInput",
+  title: "Filters/Filter Input",
   component: FilterInput,
   tags: ["autodocs"],
   argTypes: {

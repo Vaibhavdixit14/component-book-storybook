@@ -3,7 +3,7 @@ import { FilterSelect, Chip } from "component-book";
 import { selectOptions } from "../_shared/fixtures.jsx";
 
 export default {
-  title: "Filters/FilterSelect",
+  title: "Filters/Filter Select",
   component: FilterSelect,
   tags: ["autodocs"],
   argTypes: { label: { control: "text" } },

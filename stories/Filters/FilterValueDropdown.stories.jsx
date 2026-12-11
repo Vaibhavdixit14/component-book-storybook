@@ -5,7 +5,7 @@ import { selectOptions } from "../_shared/fixtures.jsx";
 const items = selectOptions.map((o) => ({ id: o.value, value: o.value, label: o.label }));
 
 export default {
-  title: "Filters/FilterValueDropdown",
+  title: "Filters/Filter Value Dropdown",
   component: FilterValueDropdown,
   tags: ["autodocs"],
   argTypes: {

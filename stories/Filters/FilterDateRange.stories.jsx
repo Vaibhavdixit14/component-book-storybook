@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FilterDateRange, Chip } from "component-book";
 
 export default {
-  title: "Filters/FilterDateRange",
+  title: "Filters/Filter Date Range",
   component: FilterDateRange,
   tags: ["autodocs"],
   argTypes: {

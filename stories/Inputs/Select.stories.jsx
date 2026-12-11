@@ -3,7 +3,7 @@ import { SelectComponent } from "component-book";
 import { selectOptions } from "../_shared/fixtures.jsx";
 
 export default {
-  title: "Inputs/SelectComponent",
+  title: "Inputs/Select",
   component: SelectComponent,
   tags: ["autodocs"],
   argTypes: {

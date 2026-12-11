@@ -1,7 +1,7 @@
 import { PlayerComponent } from "component-book";
 
 export default {
-  title: "Media/PlayerComponent",
+  title: "Media/Player",
   component: PlayerComponent,
   tags: ["autodocs"],
   argTypes: {

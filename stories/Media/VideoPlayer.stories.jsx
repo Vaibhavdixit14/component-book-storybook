@@ -1,7 +1,7 @@
 import { VideoPlayer } from "component-book";
 
 export default {
-  title: "Media/VideoPlayer",
+  title: "Media/Video Player",
   component: VideoPlayer,
   tags: ["autodocs"],
   argTypes: { src: { control: "text" }, minHeight: { control: "text" } },

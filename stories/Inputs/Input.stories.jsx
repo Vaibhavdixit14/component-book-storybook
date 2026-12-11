@@ -3,7 +3,7 @@ import { InputComponent } from "component-book";
 import { icons } from "../_shared/fixtures.jsx";
 
 export default {
-  title: "Inputs/InputComponent",
+  title: "Inputs/Input",
   component: InputComponent,
   tags: ["autodocs"],
   argTypes: {
