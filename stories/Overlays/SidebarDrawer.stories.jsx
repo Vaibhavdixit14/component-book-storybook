@@ -1,26 +1,28 @@
 import { useState } from "react";
-import { SideBarComponent, Button } from "component-book";
+import { SidebarDrawer, Button } from "component-book";
 
 export default {
-  title: "Overlays/SideBarComponent",
-  component: SideBarComponent,
+  title: "Overlays/Sidebar Drawer",
+  component: SidebarDrawer,
   tags: ["autodocs"],
   argTypes: {
     heading: { control: "text" },
     description: { control: "text" },
     headerDivider: { control: "boolean" },
+    size: { control: "radio", options: ["default", "wide"] },
   },
   args: {
     heading: "Edit number",
     description: "Update the configuration for this phone number.",
     headerDivider: true,
+    size: "default",
   },
   render: (args) => {
     const [open, setOpen] = useState(false);
     return (
       <div className="p-4">
         <Button onClick={() => setOpen(true)}>Open sidebar</Button>
-        <SideBarComponent
+        <SidebarDrawer
           {...args}
           open={open}
           onOpenChange={setOpen}
@@ -32,10 +34,11 @@ export default {
           )}
         >
           <p className="text-(length:--font-size-base)/(--font-line-height-base) text-(--text-secondary)">Sidebar body content goes here.</p>
-        </SideBarComponent>
+        </SidebarDrawer>
       </div>
     );
   },
 };
 
 export const Default = {};
+export const Wide = { args: { size: "wide" } };
