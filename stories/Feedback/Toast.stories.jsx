@@ -3,12 +3,13 @@ import { ToastContainer } from "react-toastify";
 // ToastContainer below strip the default background so only the component-book
 // toast styling shows.
 import "react-toastify/dist/ReactToastify.css";
-import { toastMessage, Button } from "component-book";
+import { toastMessage, Toast, Button } from "component-book";
 
 // toastMessage delegates to react-toastify; the consumer app mounts the
 // ToastContainer (the dashboard does this in its layout). We mount one here.
 export default {
-  title: "Misc/toastMessage",
+  title: "Feedback/Toast",
+  component: Toast,
   tags: ["autodocs"],
   parameters: { controls: { disable: true } },
   render: () => (
@@ -48,3 +49,13 @@ export default {
 };
 
 export const Triggers = {};
+
+const Static = ({ type, title, message }) => (
+  <div className="p-4">
+    <Toast type={type} title={title} message={message} showXIcon closeToast={() => {}} />
+  </div>
+);
+
+export const Success = { render: () => <Static type="success" title="Success!" message="Saved successfully." /> };
+export const Error = { render: () => <Static type="error" title="Error" message="Something went wrong." /> };
+export const Warning = { render: () => <Static type="warning" title="Warning" message="Check your input." /> };
