@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ActionConfirmModal, Button } from "component-book";
 
 export default {
-  title: "Overlays/ActionConfirmModal",
+  title: "Overlays/Action Confirm Modal",
   component: ActionConfirmModal,
   tags: ["autodocs"],
   argTypes: {

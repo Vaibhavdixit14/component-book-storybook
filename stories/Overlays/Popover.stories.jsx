@@ -2,7 +2,7 @@ import { PopoverComponent, PopoverActionButton } from "component-book";
 import { icons } from "../_shared/fixtures.jsx";
 
 export default {
-  title: "Overlays/PopoverComponent",
+  title: "Overlays/Popover",
   component: PopoverComponent,
   tags: ["autodocs"],
   argTypes: {

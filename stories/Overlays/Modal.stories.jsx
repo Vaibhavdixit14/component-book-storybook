@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ModalComponent, Button } from "component-book";
 
 export default {
-  title: "Overlays/ModalComponent",
+  title: "Overlays/Modal",
   component: ModalComponent,
   tags: ["autodocs"],
   argTypes: {

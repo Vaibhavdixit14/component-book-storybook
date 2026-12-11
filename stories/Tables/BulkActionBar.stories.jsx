@@ -3,7 +3,7 @@ import { BulkActionBar, Button } from "component-book";
 import { Copy, Download } from "lucide-react";
 
 export default {
-  title: "Tables/BulkActionBar",
+  title: "Tables/Bulk Action Bar",
   component: BulkActionBar,
   tags: ["autodocs"],
   argTypes: {

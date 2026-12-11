@@ -11,7 +11,7 @@ const COLUMNS = [
 ];
 
 export default {
-  title: "Tables/ColumnManager",
+  title: "Tables/Column Manager",
   component: ColumnManager,
   tags: ["autodocs"],
   render: () => {

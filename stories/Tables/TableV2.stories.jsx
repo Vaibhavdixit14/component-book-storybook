@@ -51,7 +51,7 @@ function useColumns({ select = false } = {}) {
 }
 
 export default {
-  title: "Tables/TableV2",
+  title: "Tables/Table",
   component: TableV2,
   parameters: { layout: "fullscreen", controls: { disable: true } },
   tags: ["autodocs"],
