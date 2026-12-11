@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { SwitchComponent } from "component-book";
+import { Toggle } from "component-book";
 
 export default {
-  title: "Inputs/SwitchComponent",
-  component: SwitchComponent,
+  title: "Inputs/Toggle",
+  component: Toggle,
   tags: ["autodocs"],
   argTypes: {
     name: { control: "text" },
@@ -15,7 +15,7 @@ export default {
     const [enabled, setEnabled] = useState(false);
     return (
       <div className="w-[320px] p-4">
-        <SwitchComponent {...args} enabled={enabled} onConfirmChange={setEnabled} />
+        <Toggle {...args} enabled={enabled} onConfirmChange={setEnabled} />
       </div>
     );
   },
@@ -31,8 +31,8 @@ export const States = {
     const [b, setB] = useState(false);
     return (
       <div className="flex flex-col gap-4 p-4">
-        <SwitchComponent name="On" enabled={a} onConfirmChange={setA} showEnabled />
-        <SwitchComponent name="Off" enabled={b} onConfirmChange={setB} showEnabled />
+        <Toggle name="On" enabled={a} onConfirmChange={setA} showEnabled />
+        <Toggle name="Off" enabled={b} onConfirmChange={setB} showEnabled />
       </div>
     );
   },

@@ -1,13 +1,13 @@
-import { HeaderDetaills } from "component-book";
+import { HeaderDetails } from "component-book";
 
 export default {
-  title: "Display/HeaderDetaills",
-  component: HeaderDetaills,
+  title: "Display/HeaderDetails",
+  component: HeaderDetails,
   tags: ["autodocs"],
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="w-[640px] p-4">
-      <HeaderDetaills
+      <HeaderDetails
         rows={[
           [
             { label: "Status", value: "Active" },
