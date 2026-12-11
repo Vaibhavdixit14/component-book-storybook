@@ -67,9 +67,9 @@ import { ButtonComponent, InputComponent, toastMessage } from "component-book";
 
 **Radius rule:** `rounded-xs` … `rounded-3xl` read `--radius-*`, which point at the brand-aware `--shape-radius-*` (the scale on VideoSDK, 0 on 0Runtime). Use them for every surface: buttons, fields, cards, modals, tables. Use the fixed tokens only for shapes that must stay round in both brands: `rounded-full` (avatars, toggles, radios, dots, pills) and `rounded-(--radius-fixed-sm)` (square avatars, small badges). Don't use `--shape-radius-*` directly.
 
-## Exported components (133)
+## Exported components (125)
 
-ActionConfirmModal, AvatarComponent, AvatarGroup, Breadcrumb, BreadcrumbItem, BulkActionBar, ButtonComponent, CheckboxGroupCards, CheckboxGroupComponent, Chip, ColumnManager, Copy, DatePickerDemo, DeprecationNotice, Dropdown, DropdownButton, EmptyState, FilterCalendar, FilterCheckbox, FilterComponent, FilterDateRange, FilterInput, FilterRadio, FilterSelect, FilterValueDropdown, FormLabelComponent, HeaderDetaills, IconButtonComponent, InputComponent, JsonEditor, LabelComponent, Loader, ModalComponent, NewBadgeComponent, NoData, Notification, PhoneInput, PlayerComponent, PopoverActionButton, PopoverComponent, ProgressBar, ProgressCircle, RadioGroupCards, RadioGroupComponent, RangeSliderComponent, SecretField, SectionHeader, SelectCheckbox, SelectComponent, SelectType, Shortcut, SideBarComponent, SideTabs, SideTabItem, Skeleton, SkeletonGroup, SplitButton, StatCard, StatCardGroup, Stepper, SwitchComponent, TabComponent, TagChip, ToogleSwitch, ToogleSwitchItem, ToolTipComponent, TriggerWrapper, Upload, UsageMeter, VideoPlayer, toastMessage, TableV2, createSelectColumn, SortHeader, Checkbox, SidebarContext, Link, ComponentBookProvider, useComponentBook, AppSidebar, AppSidebarCreditAlert, AppSidebarItem, AppSidebarOrg, AppSidebarProductSwitch, AppSidebarProfile, AppSidebarSection, AppSidebarUpgrade, Avatar, Badge, Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText, Calendar, CalendarDayButton, CheckboxGroup, CopyButton, DatePicker, DropDownComponent, Dropzone, DropzoneContent, DropzoneEmptyState, FieldLabel, Filter, Header, HeaderComponent, HeaderDetails, Input, Modal, NewBadge, Pagination, Player, Popover, RadioList, RuntimeOrb, Select, SelectionCard, SidebarDrawer, SidebarPortalContext, Slider, TabItem, TableFooter, Tabs, TabsContent, TabsList, TabsTrigger, Toast, Toggle, ToggleSwitch, ToggleSwitchContext, ToggleSwitchItem, ToogleSwitchContext, Tooltip, theme utilities.
+ActionConfirmModal, AvatarComponent, AvatarGroup, Breadcrumb, BreadcrumbItem, BulkActionBar, ButtonComponent, CheckboxGroupCards, CheckboxGroupComponent, Chip, ColumnManager, Copy, DatePickerDemo, DeprecationNotice, Dropdown, DropdownButton, EmptyState, FilterCalendar, FilterCheckbox, FilterComponent, FilterDateRange, FilterInput, FilterRadio, FilterSelect, FilterValueDropdown, FormLabelComponent, HeaderDetaills, IconButtonComponent, InputComponent, JsonEditor, LabelComponent, Loader, ModalComponent, NewBadgeComponent, NoData, Notification, PhoneInput, PlayerComponent, PopoverActionButton, PopoverComponent, ProgressBar, ProgressCircle, RadioGroupCards, RadioGroupComponent, RangeSliderComponent, SecretField, SectionHeader, SelectCheckbox, SelectComponent, SelectType, Shortcut, SideBarComponent, SideTabs, SideTabItem, Skeleton, SkeletonGroup, SplitButton, StatCard, StatCardGroup, Stepper, SwitchComponent, TabComponent, TagChip, ToogleSwitch, ToogleSwitchItem, ToolTipComponent, TriggerWrapper, Upload, UsageMeter, VideoPlayer, toastMessage, TableV2, createSelectColumn, SortHeader, Checkbox, SidebarContext, Link, ComponentBookProvider, useComponentBook, Avatar, Badge, Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText, Calendar, CalendarDayButton, CheckboxGroup, CopyButton, DatePicker, DropDownComponent, Dropzone, DropzoneContent, DropzoneEmptyState, FieldLabel, Filter, Header, HeaderComponent, HeaderDetails, Input, Modal, NewBadge, Pagination, Player, Popover, RadioList, RuntimeOrb, Select, SelectionCard, SidebarDrawer, SidebarPortalContext, Slider, TabItem, TableFooter, Tabs, TabsContent, TabsList, TabsTrigger, Toast, Toggle, ToggleSwitch, ToggleSwitchContext, ToggleSwitchItem, ToogleSwitchContext, Tooltip, theme utilities.
 
 ---
 
@@ -112,41 +112,6 @@ Props:
 - `onClick` (function | undefined): If present, cursor becomes pointer.
 - `className` (string | undefined).
   State: none.
-
-### AppSidebar
-
-File: `components/v1/AppSidebar/`
-Figma "Sidebar · VideoSDK" and "Sidebar · 0Runtime": the app navigation. One component for both brands; colours and radius follow `data-brand`. Expanded 224px, collapsed 48px (icons with tooltips, dividers between sections).
-
-```jsx
-<AppSidebar
-  collapsed={collapsed}
-  onCollapsedChange={setCollapsed}
-  logo={<Logo />}
-  logoMark={<LogoMark />}
-  org={(c) => <AppSidebarOrg name="ACME Inc" collapsed={c} onClick={openOrgs} />}
-  products={[{ value: "rtc", label: "RTC", icon: AudioLines }, { value: "agents", label: "Agent", icon: CircleUser }]}
-  product={product}
-  onProductChange={setProduct}
-  sections={[{ label: "Monitor", items: [{ label: "Sessions", icon: LayoutList, href: "/sessions", active: true }] }]}
-  bottomItems={[{ label: "Developers", icon: SquareCode, onClick: openDev }]}
-  footer={(c) => <AppSidebarProfile name="John Doe" email="john@acme.com" collapsed={c} />}
-  linkComponent={NextLink}
-/>
-```
-
-Props:
-
-- `collapsed` (boolean) / `onCollapsedChange` (function): Shows the panel toggle when the callback is set.
-- `logo` / `logoMark` (node): Expanded / collapsed logo.
-- `org`, `footer` (node | `(collapsed) => node`): Slots; pass a function to get the layout.
-- `products` (`{ value, label, icon }[]`), `product`, `onProductChange`: Product switch (`role="radiogroup"`).
-- `sections` (`{ label?, items }[]`): Each item is `{ label, icon, href?, onClick?, active?, disabled?, badge? }`; active items get `aria-current="page"`.
-- `bottomItems` (items): Developers / Support rows with a trailing chevron.
-- `linkComponent` (component | undefined): Used for items with `href` (default `<a>`).
-- `ariaLabel` (string): Default `"Main"`.
-
-Parts (also usable on their own): `AppSidebarItem`, `AppSidebarSection`, `AppSidebarProductSwitch`, `AppSidebarOrg` (`name`, `avatar`, `onClick`, `active`, `collapsed`), `AppSidebarProfile` (`name`, `email`, `avatar`, `onClick`, `active`, `collapsed`), `AppSidebarUpgrade` (`plan`, `price`, `actionLabel`, `onAction`, `collapsed`), `AppSidebarCreditAlert` (`state` "low" | "empty", `amount`, `percent`, `actionLabel`, `onAction`, `collapsed`).
 
 ### AvatarGroup
 
