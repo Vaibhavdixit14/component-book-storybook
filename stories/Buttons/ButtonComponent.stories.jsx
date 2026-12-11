@@ -1,20 +1,22 @@
 import { Button } from "component-book";
 
-// component-book's button is now the shadcn-style `Button`:
-// `variant` (not `type`), `children` (not `label`), `loading`/`loadingText`
-// (not `isLoading`/`loadingLabel`), plus `asChild` for use as a Radix trigger.
-const VARIANTS = [
-  "primary",
-  "secondary",
-  "destructive",
-  "text",
-  "text-destructive",
-  "outlined",
-  "outlined-destructive",
-  "outlined-dashed",
-  "link",
+// Figma Type -> Button `variant`.
+const TYPES = [
+  ["Primary", "primary"],
+  ["Destructive", "destructive"],
+  ["Secondary", "secondary"],
+  ["Outlined", "outlined"],
+  ["Destructive outlined", "outlined-destructive"],
+  ["Link", "link"],
+  ["Ghost", "text"],
 ];
-const SIZES = ["xs", "sm", "default", "lg"];
+// Figma Size -> Button `size`.
+const SIZES = [
+  ["Small", "sm"],
+  ["Medium", "default"],
+  ["Large", "lg"],
+];
+const VARIANTS = [...TYPES.map(([, v]) => v), "outlined-dashed", "text-destructive"];
 
 export default {
   title: "Buttons/Button",
@@ -22,56 +24,55 @@ export default {
   tags: ["autodocs"],
   argTypes: {
     variant: { control: "select", options: VARIANTS },
-    size: { control: "select", options: SIZES },
+    size: { control: "select", options: ["xs", ...SIZES.map(([, s]) => s)] },
     children: { control: "text" },
     disabled: { control: "boolean" },
     loading: { control: "boolean" },
     loadingText: { control: "text" },
     onClick: { action: "clicked" },
   },
-  args: {
-    children: "Button",
-    variant: "primary",
-    size: "default",
-    disabled: false,
-    loading: false,
-  },
+  args: { children: "Button", variant: "primary", size: "default", disabled: false, loading: false },
   render: (args) => <Button {...args} />,
 };
 
-export const Default = {};
-
+export const Primary = {};
+export const Destructive = { args: { variant: "destructive", children: "Delete" } };
+export const Secondary = { args: { variant: "secondary" } };
+export const Outlined = { args: { variant: "outlined" } };
+export const DestructiveOutlined = { args: { variant: "outlined-destructive", children: "Delete" } };
+export const Link = { args: { variant: "link" } };
+export const Ghost = { args: { variant: "text" } };
 export const Disabled = { args: { disabled: true } };
-
 export const Loading = { args: { loading: true, loadingText: "Saving..." } };
 
-export const Destructive = { args: { variant: "destructive", children: "Delete" } };
+const Cell = ({ children }) => <div className="flex h-12 items-center">{children}</div>;
+const Head = ({ children }) => (
+  <span className="text-(length:--font-size-sm)/(--font-line-height-sm) text-(--text-tertiary)">{children}</span>
+);
 
-/** Every variant × size, plus disabled and loading — the full state matrix. */
-export const AllStates = {
+/** Figma matrix: Type x Size, then Disabled and Loading (Medium). Hover each cell for the Hover state. */
+export const AllTypes = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="flex flex-col gap-6 p-4">
-      {VARIANTS.map((variant) => (
-        <div key={variant} className="flex flex-col gap-2">
-          <span className="text-(length:--font-size-sm)/(--font-line-height-sm) uppercase tracking-wide text-(--text-tertiary)">
-            {variant}
-          </span>
-          <div className="flex flex-wrap items-center gap-3">
-            {SIZES.map((size) => (
-              <Button key={size} variant={variant} size={size}>
-                {size}
-              </Button>
-            ))}
-            <Button variant={variant} disabled>
-              disabled
-            </Button>
-            <Button variant={variant} loading loadingText="loading">
-              loading
-            </Button>
-          </div>
-        </div>
-      ))}
+    <div className="grid grid-cols-[160px_repeat(5,max-content)] items-center gap-x-8 p-4">
+      <span />
+      {SIZES.map(([label]) => <Head key={label}>{label}</Head>)}
+      <Head>Disabled</Head>
+      <Head>Loading</Head>
+      {TYPES.map(([label, variant]) => [
+        <Head key={label}>{label}</Head>,
+        ...SIZES.map(([sizeLabel, size]) => (
+          <Cell key={label + sizeLabel}>
+            <Button variant={variant} size={size}>Button</Button>
+          </Cell>
+        )),
+        <Cell key={label + "disabled"}>
+          <Button variant={variant} disabled>Button</Button>
+        </Cell>,
+        <Cell key={label + "loading"}>
+          <Button variant={variant} loading loadingText="Loading" />
+        </Cell>,
+      ])}
     </div>
   ),
 };
