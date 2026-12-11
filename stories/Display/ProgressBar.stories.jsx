@@ -4,7 +4,7 @@ const TONES = ["brand", "success", "warning", "danger"];
 const SIZES = ["small", "medium"];
 
 export default {
-  title: "Display/ProgressBar",
+  title: "Display/Progress",
   component: ProgressBar,
   tags: ["autodocs"],
   argTypes: {

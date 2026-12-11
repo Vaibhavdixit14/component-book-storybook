@@ -17,7 +17,7 @@ const SIZES = ["icon-sm", "icon", "icon-lg"];
 const Settings = icons.Settings;
 
 export default {
-  title: "Buttons/Button (icon)",
+  title: "Buttons/Icon Button",
   component: Button,
   tags: ["autodocs"],
   argTypes: {

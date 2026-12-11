@@ -1,7 +1,7 @@
 import { HeaderDetails } from "component-book";
 
 export default {
-  title: "Display/HeaderDetails",
+  title: "Display/Header Details",
   component: HeaderDetails,
   tags: ["autodocs"],
   parameters: { controls: { disable: true } },

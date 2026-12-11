@@ -1,7 +1,7 @@
 import { StatCard, StatCardGroup } from "component-book";
 
 export default {
-  title: "Display/StatCard",
+  title: "Display/Stat Card",
   component: StatCard,
   tags: ["autodocs"],
   parameters: { layout: "padded" },

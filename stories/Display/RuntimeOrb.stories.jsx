@@ -9,7 +9,7 @@ import { RuntimeOrb } from "component-book";
 const STATUSES = ["idle", "listening", "thinking", "speaking", "asleep"];
 
 export default {
-  title: "Display/RuntimeOrb",
+  title: "Display/Runtime Orb",
   component: RuntimeOrb,
   tags: ["autodocs"],
   argTypes: {

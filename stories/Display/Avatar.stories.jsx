@@ -3,7 +3,7 @@ import { AvatarComponent } from "component-book";
 const SIZES = ["xs", "small", "default", "large", "medLarge", "extraLarge"];
 
 export default {
-  title: "Display/AvatarComponent",
+  title: "Display/Avatar",
   component: AvatarComponent,
   tags: ["autodocs"],
   argTypes: {

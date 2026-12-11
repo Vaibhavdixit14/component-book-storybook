@@ -1,7 +1,7 @@
 import { HeaderComponent, Button, NewBadgeComponent, ComponentBookProvider, DEFAULT_BRAND } from "component-book";
 
 export default {
-  title: "Display/HeaderComponent",
+  title: "Display/Header",
   component: HeaderComponent,
   tags: ["autodocs"],
   argTypes: {

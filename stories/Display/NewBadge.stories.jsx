@@ -1,7 +1,7 @@
 import { NewBadgeComponent } from "component-book";
 
 export default {
-  title: "Display/NewBadgeComponent",
+  title: "Display/New Badge",
   component: NewBadgeComponent,
   tags: ["autodocs"],
   argTypes: { label: { control: "text" } },

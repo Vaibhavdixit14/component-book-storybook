@@ -45,7 +45,7 @@ const menuItems = [
 ];
 
 export default {
-  title: "Buttons/ButtonGroup",
+  title: "Buttons/Button Group",
   component: ButtonGroup,
   tags: ["autodocs"],
   argTypes: {

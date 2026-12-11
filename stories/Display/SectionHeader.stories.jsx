@@ -1,7 +1,7 @@
 import { SectionHeader } from "component-book";
 
 export default {
-  title: "Display/SectionHeader",
+  title: "Display/Section Header",
   component: SectionHeader,
   tags: ["autodocs"],
   argTypes: {

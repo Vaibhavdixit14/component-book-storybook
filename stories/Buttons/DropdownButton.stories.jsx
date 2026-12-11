@@ -2,7 +2,7 @@ import { DropdownButton } from "component-book";
 import { icons } from "../_shared/fixtures.jsx";
 
 export default {
-  title: "Buttons/DropdownButton",
+  title: "Buttons/Dropdown Button",
   component: DropdownButton,
   tags: ["autodocs"],
   argTypes: {
