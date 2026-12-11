@@ -9,7 +9,7 @@ const VARIANTS = [
   "text",
   "outlined",
   "action",
-  "text-destructive",
+  "ghost-destructive",
   "outlined-destructive",
 ];
 const SIZES = ["icon-sm", "icon", "icon-lg"];
