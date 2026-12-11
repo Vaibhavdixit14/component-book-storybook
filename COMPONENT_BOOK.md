@@ -34,7 +34,7 @@ export default function RootLayout({ children }) {
 }
 ```
 
-**Brands:** `theme={{ brand: "videosdk" }}` (purple, rounded) or `theme={{ brand: "zeroruntime" }}` (blue, square corners). See `docs/THEMING.md` in the package.
+**Brands:** `theme={{ brand: "videosdk" }}` (purple, rounded) or `theme={{ brand: "zeroruntime" }}` (blue, square corners; this is the Figma "0Runtime" mode, and its logo flag is `--logo-show-0runtime`). See `docs/THEMING.md` in the package.
 
 **Disabled cursor:** `component-book/styles` gives every disabled control a not-allowed cursor: native `:disabled` elements (re-enabled for hover, since they never fire clicks), `aria-disabled="true"` and Radix `data-disabled`. No per-component `cursor-not-allowed` is needed.
 
@@ -44,9 +44,32 @@ export default function RootLayout({ children }) {
 import { ButtonComponent, InputComponent, toastMessage } from "component-book";
 ```
 
-## Exported components (51)
+**shadcn aliases:** the `components/ui` primitives read shadcn names. Each one points at a Figma token, so use the Figma name in new code.
 
-ActionConfirmModal, AvatarComponent, BulkActionBar, ButtonComponent, CheckboxGroupCards, CheckboxGroupComponent, Chip, ColumnManager, Copy, DatePickerDemo, DeprecationNotice, Dropdown, DropdownButton, FilterCalendar, FilterCheckbox, FilterComponent, FilterDateRange, FilterInput, FilterRadio, FilterSelect, FilterValueDropdown, FormLabelComponent, HeaderDetaills, IconButtonComponent, InputComponent, JsonEditor, LabelComponent, ModalComponent, NewBadgeComponent, NoData, Notification, PhoneInput, PlayerComponent, PopoverActionButton, PopoverComponent, ProgressBar, RadioGroupCards, RadioGroupComponent, RangeSliderComponent, SectionHeader, SelectCheckbox, SelectComponent, SideBarComponent, Skeleton, SkeletonGroup, StatCard, StatCardGroup, Stepper, SwitchComponent, TabComponent, TagChip, ToogleSwitch, ToogleSwitchItem, ToolTipComponent, TriggerWrapper, VideoPlayer, toastMessage, TableV2, createSelectColumn, SortHeader, Checkbox, SidebarContext, Link, ComponentBookProvider, useComponentBook, theme utilities.
+| Alias | Figma token |
+|---|---|
+| `--background` | `--bg-canvas` |
+| `--foreground` | `--text-primary` |
+| `--card` / `--card-foreground` | `--bg-surface` / `--text-primary` |
+| `--popover` / `--popover-foreground` | `--bg-surface-overlay` / `--text-primary` |
+| `--primary` / `--primary-foreground` | `--brand-500` / `--text-on-brand` |
+| `--secondary` / `--secondary-foreground` | `--action-secondary-bg` / `--action-secondary-fg` |
+| `--muted` / `--muted-foreground` | `--bg-subtle` / `--text-tertiary` |
+| `--accent` / `--accent-foreground` | `--bg-hover` / `--text-primary` |
+| `--destructive` | `--action-danger-bg` |
+| `--border` | `--border-default` |
+| `--input` | `--field-border` |
+| `--ring` | `--border-focus` |
+| `--sidebar` / `--sidebar-foreground` | `--nav-bg` / `--nav-item-fg` |
+| `--sidebar-primary` / `--sidebar-primary-foreground` | `--brand-500` / `--text-on-brand` |
+| `--sidebar-accent` / `--sidebar-accent-foreground` | `--nav-item-hover` / `--nav-item-fg-active` |
+| `--sidebar-border` / `--sidebar-ring` | `--border-subtle` / `--border-focus` |
+
+**Radius rule:** `rounded-xs` … `rounded-3xl` read `--radius-*`, which point at the brand-aware `--shape-radius-*` (the scale on VideoSDK, 0 on 0Runtime). Use them for every surface: buttons, fields, cards, modals, tables. Use the fixed tokens only for shapes that must stay round in both brands: `rounded-full` (avatars, toggles, radios, dots, pills) and `rounded-(--radius-fixed-sm)` (square avatars, small badges). Don't use `--shape-radius-*` directly.
+
+## Exported components (133)
+
+ActionConfirmModal, AvatarComponent, AvatarGroup, Breadcrumb, BreadcrumbItem, BulkActionBar, ButtonComponent, CheckboxGroupCards, CheckboxGroupComponent, Chip, ColumnManager, Copy, DatePickerDemo, DeprecationNotice, Dropdown, DropdownButton, EmptyState, FilterCalendar, FilterCheckbox, FilterComponent, FilterDateRange, FilterInput, FilterRadio, FilterSelect, FilterValueDropdown, FormLabelComponent, HeaderDetaills, IconButtonComponent, InputComponent, JsonEditor, LabelComponent, Loader, ModalComponent, NewBadgeComponent, NoData, Notification, PhoneInput, PlayerComponent, PopoverActionButton, PopoverComponent, ProgressBar, ProgressCircle, RadioGroupCards, RadioGroupComponent, RangeSliderComponent, SecretField, SectionHeader, SelectCheckbox, SelectComponent, SelectType, Shortcut, SideBarComponent, SideTabs, SideTabItem, Skeleton, SkeletonGroup, SplitButton, StatCard, StatCardGroup, Stepper, SwitchComponent, TabComponent, TagChip, ToogleSwitch, ToogleSwitchItem, ToolTipComponent, TriggerWrapper, Upload, UsageMeter, VideoPlayer, toastMessage, TableV2, createSelectColumn, SortHeader, Checkbox, SidebarContext, Link, ComponentBookProvider, useComponentBook, AppSidebar, AppSidebarCreditAlert, AppSidebarItem, AppSidebarOrg, AppSidebarProductSwitch, AppSidebarProfile, AppSidebarSection, AppSidebarUpgrade, Avatar, Badge, Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText, Calendar, CalendarDayButton, CheckboxGroup, CopyButton, DatePicker, DropDownComponent, Dropzone, DropzoneContent, DropzoneEmptyState, FieldLabel, Filter, Header, HeaderComponent, HeaderDetails, Input, Modal, NewBadge, Pagination, Player, Popover, RadioList, RuntimeOrb, Select, SelectionCard, SidebarDrawer, SidebarPortalContext, Slider, TabItem, TableFooter, Tabs, TabsContent, TabsList, TabsTrigger, Toast, Toggle, ToggleSwitch, ToggleSwitchContext, ToggleSwitchItem, ToogleSwitchContext, Tooltip, theme utilities.
 
 ---
 
@@ -73,7 +96,9 @@ Props:
   Notes: Thin wrapper around `ModalComponent` with `showSeparator={false}`.
   State: none.
 
-### AvatarComponent
+### AvatarComponent (Avatar)
+
+Also exported as `Avatar` (Figma name); prefer it in new code.
 
 File: `components/v1/AvatarComponent.jsx`
 Props:
@@ -87,6 +112,60 @@ Props:
 - `onClick` (function | undefined): If present, cursor becomes pointer.
 - `className` (string | undefined).
   State: none.
+
+### AppSidebar
+
+File: `components/v1/AppSidebar/`
+Figma "Sidebar · VideoSDK" and "Sidebar · 0Runtime": the app navigation. One component for both brands; colours and radius follow `data-brand`. Expanded 224px, collapsed 48px (icons with tooltips, dividers between sections).
+
+```jsx
+<AppSidebar
+  collapsed={collapsed}
+  onCollapsedChange={setCollapsed}
+  logo={<Logo />}
+  logoMark={<LogoMark />}
+  org={(c) => <AppSidebarOrg name="ACME Inc" collapsed={c} onClick={openOrgs} />}
+  products={[{ value: "rtc", label: "RTC", icon: AudioLines }, { value: "agents", label: "Agent", icon: CircleUser }]}
+  product={product}
+  onProductChange={setProduct}
+  sections={[{ label: "Monitor", items: [{ label: "Sessions", icon: LayoutList, href: "/sessions", active: true }] }]}
+  bottomItems={[{ label: "Developers", icon: SquareCode, onClick: openDev }]}
+  footer={(c) => <AppSidebarProfile name="John Doe" email="john@acme.com" collapsed={c} />}
+  linkComponent={NextLink}
+/>
+```
+
+Props:
+
+- `collapsed` (boolean) / `onCollapsedChange` (function): Shows the panel toggle when the callback is set.
+- `logo` / `logoMark` (node): Expanded / collapsed logo.
+- `org`, `footer` (node | `(collapsed) => node`): Slots; pass a function to get the layout.
+- `products` (`{ value, label, icon }[]`), `product`, `onProductChange`: Product switch (`role="radiogroup"`).
+- `sections` (`{ label?, items }[]`): Each item is `{ label, icon, href?, onClick?, active?, disabled?, badge? }`; active items get `aria-current="page"`.
+- `bottomItems` (items): Developers / Support rows with a trailing chevron.
+- `linkComponent` (component | undefined): Used for items with `href` (default `<a>`).
+- `ariaLabel` (string): Default `"Main"`.
+
+Parts (also usable on their own): `AppSidebarItem`, `AppSidebarSection`, `AppSidebarProductSwitch`, `AppSidebarOrg` (`name`, `avatar`, `onClick`, `active`, `collapsed`), `AppSidebarProfile` (`name`, `email`, `avatar`, `onClick`, `active`, `collapsed`), `AppSidebarUpgrade` (`plan`, `price`, `actionLabel`, `onAction`, `collapsed`), `AppSidebarCreditAlert` (`state` "low" | "empty", `amount`, `percent`, `actionLabel`, `onAction`, `collapsed`).
+
+### AvatarGroup
+
+Stacked avatars with an overflow count. Announces the total as "N participants".
+
+- `avatars` (`{ name, src?, id? }[]`): Everyone in the group.
+- `max` (number): Faces shown before "+N". Default `4`.
+- `size` ("small" | "medium"): 24px or 32px avatars. Default `medium`.
+- `className` (string): Extra classes on the wrapper.
+
+### Breadcrumb
+
+The trail above a page heading. `HeaderComponent` uses it; use it on its own when a page has no header.
+
+- `items` (`{ label, href?, active?, disabled? }[]`): Levels from the org down to the parent page. Each ends with "/".
+- `maxLevels` (number): Longer trails collapse the middle to "…". Default `4`.
+- `linkComponent`: Router link to render links with (e.g. Next `Link`).
+
+`BreadcrumbItem` is one level on its own: `label`, `href`, `active` (primary text), `disabled` (disabled text, no link).
 
 ### BulkActionBar
 
@@ -151,7 +230,9 @@ Props:
 - `cardClassName` (string | undefined): Extra classes on each card.
   State: none (controlled).
 
-### CheckboxGroupComponent
+### CheckboxGroupComponent (CheckboxGroup)
+
+Also exported as `CheckboxGroup` (Figma name); prefer it in new code.
 
 File: `components/v1/CheckboxGroupComponent.jsx`
 
@@ -218,6 +299,16 @@ Props:
 - Keyboard: focusable `role="button"`; Enter/Space calls `onClick`, Backspace/Delete calls `onCancel` when a value is selected. Named `label: selectedLabel` when both are strings.
   State: none.
 
+Tone mode (passing `tone` renders the Figma chip instead of the filter chip):
+
+- `tone` (string): One of `CHIP_TONES` keys - `neutral`, `brand`, `info`, `success`, `warning`, `danger`, `orange`, `purple`, `magenta`, `teal`, `lime`, `amber`, `rose`.
+- `label` (node).
+- `dot` (boolean): Default `false`. Leading coloured dot.
+- `removable` (boolean): Default `false`. Shows an X button named "Remove {label}".
+- `onRemove` (function | undefined).
+- `disabled` (boolean): Default `false`.
+- `className` (string | undefined).
+
 ### ColumnManager
 
 File: `components/v1/ColumnManager.jsx`
@@ -239,19 +330,48 @@ Props:
   State:
 - `open`, `dragId`.
 
-### Copy
+### Copy (CopyButton)
+
+Also exported as `CopyButton` (Figma "Copy Button"); prefer it in new code.
 
 File: `components/v1/Copy.jsx`
 Props:
 
 - `value` (string): Text to be copied to clipboard. Default `""`.
 - `label` (string): Accessible name and tooltip text. Default `"Copy"` (e.g. `"Copy code"`, `"Copy API key"`).
+- `copiedLabel` (string): Tooltip and name after copying. Default `"Copied!"`.
+- `side` ("top" | "bottom"): Tooltip position. Default `"top"`.
+- `disabled` (boolean): Default `false`. No tooltip, `icon-disabled`.
+- `resetAfter` (number | null): ms before the Copied state clears. Default `1500`; `null` keeps it.
 - `className` (string | undefined).
 - `iconClassName` (string | undefined).
-  Renders a 24×24 `<button>`; don't nest it inside another button or link.
+  Renders a 24×24 `bg-subtle` `<button>` (success tint when copied); don't nest it inside another button or link.
   State:
-- `copied` (boolean): `true` for 1.5 seconds after copying.
+- `copied` (boolean): `true` for `resetAfter` ms after copying.
 - `open` (boolean): Controls the tooltip visibility.
+
+### DatePicker
+
+File: `components/v1/DatePicker.jsx`
+Figma "Date Picker": a 240×36 field that opens a `Calendar` popover. Prefer it over `DatePickerDemo` in new code.
+Props:
+
+- `type` ("single" | "range"): Default `"single"`.
+- `value` (Date | `{ from?: Date, to?: Date }` | null): Selected date or range.
+- `onChange` (function): `(value) => void`. Single closes the popover on pick; range closes once both ends are set.
+- `placeholder` (string | undefined): Default `"Select date"` / `"Start date – End date"`.
+- `error` (string | undefined): Shown under the field in `text-danger`; sets the error border and `aria-invalid`.
+- `disabled` (boolean): Default `false`.
+- `fromDate` / `toDate` (Date | undefined): Selectable bounds (also limit the month/year dropdowns).
+- `defaultOpen` (boolean): Default `false`.
+- `ariaLabel` (string | undefined).
+- `className` (string | undefined).
+  Shows `MMM d, yyyy` (range: `MMM d – MMM d, yyyy`). States: Default, Hover, Focus, Open, Filled, Error, Disabled.
+
+### Calendar
+
+File: `components/ui/calendar.jsx`
+react-day-picker `DayPicker` styled to the Figma "Calendar" and "Date Range" day cell: 32px cells, today `bg-active`, hover `bg-subtle`, selected `bg-inverse`, in-range `bg-subtle`, outside-month `text-tertiary`, disabled `text-disabled`. All `DayPicker` props pass through. Also exports `CalendarDayButton`.
 
 ### DatePickerDemo
 
@@ -391,7 +511,9 @@ Props:
   State:
 - `selectedOptions`, `open`.
 
-### FilterComponent
+### FilterComponent (Filter)
+
+Also exported as `Filter` (Figma name); prefer it in new code.
 
 File: `components/v1/FilterComponent.jsx`
 Export: `FilterComponent` (popover filter using `SelectComponent` in the panel).
@@ -479,7 +601,9 @@ Props:
   State:
 - `open`, `tempValues` (chip mode drafts until Apply).
 
-### FormLabelComponent
+### FormLabelComponent (FieldLabel)
+
+Also exported as `FieldLabel` (Figma name); prefer it in new code.
 
 File: `components/v1/FormLabelComponent.jsx`
 Props:
@@ -488,13 +612,16 @@ Props:
 - `description` (string | undefined).
 - `required` (boolean): Default `false`.
 - `size` ("default" | "small"): Default `"default"`.
+- `color` ("default" | "secondary"): Default `"default"`. Secondary uses `--text-secondary` for the label.
 - `htmlFor` (string | undefined).
 - `className` (string | undefined).
 - `children` (node | undefined).
 - `onClick` (function | undefined).
   State: none.
 
-### HeaderDetaills
+### HeaderDetaills (HeaderDetails)
+
+Also exported as `HeaderDetails`; prefer it in new code.
 
 File: `components/v1/HeaderDetaills.jsx`
 Props:
@@ -508,14 +635,16 @@ File: `components/v1/IconButtonComponent.jsx`
 Props:
 
 - `icon` (React.ElementType): Required.
-- `variant` ("primary" | "secondary" | "text" | "outlined" | "action" | "text-destructive" | "outlined-destructive"): Default `"primary"`.
+- `variant` ("primary" | "secondary" | "text" | "outlined" | "action" | "ghost-destructive" | "text-destructive" | "outlined-destructive"): Default `"primary"`. `ghost-destructive` is the Figma name for `text-destructive`.
 - `size` ("sm" | "md" | "lg"): Default `"md"`.
 - `disabled` (boolean): Default `false`.
 - `onClick` (function | undefined).
 - `className` / `iconClassName` (string | undefined).
   State: none.
 
-### InputComponent
+### InputComponent (Input)
+
+Also exported as `Input` (Figma name); prefer it in new code.
 
 File: `components/v1/InputComponent.jsx`
 Props:
@@ -546,7 +675,9 @@ Props:
   State:
 - Clipboard hook state for `showCopy` (internal `copied` flag).
 
-### LabelComponent
+### LabelComponent (TabItem)
+
+Also exported as `TabItem` (Figma name); prefer it in new code. Use inside `TabComponent`.
 
 File: `components/v1/LabelComponent.jsx`
 Props:
@@ -555,11 +686,24 @@ Props:
 - `active` (boolean): Default `false`. Active state adds indicator and colors.
 - `onClick` (function | undefined): If present, renders as `button`.
 - `noBottomMargin` (boolean): Default `false`.
+- `disabled` (boolean): Default `false`. `text-disabled`, not clickable.
 - `className` (string | undefined).
 - `...props`: Forwarded to wrapper.
   State: none.
 
-### ModalComponent
+### Loader
+
+Indeterminate loading indicator. Button `loading` and Input `isLoading` use the same spinner.
+
+- `type` ("spinner" | "dots"): Spinner for a page or panel, dots inside compact surfaces. Default `spinner`.
+- `size` ("sm" | "md" | "lg" | class): 16 / 24 / 48px, or any size class. Default `lg`.
+- `label` (string): Accessible name. Default "Loading".
+
+For known progress use `ProgressBar`; for a known layout use `Skeleton`.
+
+### ModalComponent (Modal)
+
+Also exported as `Modal` (Figma name); prefer it in new code.
 
 File: `components/v1/ModalComponent.jsx`
 500px wide, `radius-3xl`, `aria-modal`, close button named "Close".
@@ -582,7 +726,9 @@ Props:
   Action objects (`primaryAction` / `secondaryAction` / `thirdAction`): `{ label, onClick, disabled?, isLoading?, loadingLabel?, type? }`.
   State: none (uses internal `visible` for exit animation).
 
-### NewBadgeComponent
+### NewBadgeComponent (NewBadge)
+
+Also exported as `NewBadge` (Figma name); prefer it in new code.
 
 File: `components/v1/NewBadgeComponent.jsx`
 Props:
@@ -590,6 +736,15 @@ Props:
 - `label` (node).
 - `className` (string | undefined).
   State: none.
+
+### EmptyState
+
+Figma Empty State. Same `title`, `message`, `Icon` and `buttons` as `NoData`, plus:
+
+- `type` ("no-data" | "no-results" | "error" | "first-use"): Tile colour and default icon. Default `no-data`.
+- `size` ("small" | "large"): 48 / 64px tile, 16 / 18px title, small / medium buttons. Default `large`.
+
+`NoData` renders the same layout when given `type` or `size`; without them it keeps its older look. Prefer `EmptyState` in new code.
 
 ### NoData
 
@@ -621,6 +776,13 @@ Props:
   State:
 - `show` (boolean).
 
+### Pagination / TableFooter
+
+`TableV2` renders these itself. Use them directly for lists that aren't a `TableV2`.
+
+- `Pagination`: `page` (1-based), `pageCount`, `onPageChange(page)`, `disabled`. Previous / windowed page list / Next.
+- `TableFooter`: `Pagination` plus `total`, `pageSize`, `pageSizeOptions`, `onPageSizeChange(size)`, optional `selectedCount` ("N of total row(s) selected"), `isLoading`, and `standalone` (full rounded border instead of joining a table's bottom edge).
+
 ### PhoneInput (PhoneNumberInputComponent)
 
 File: `components/v1/PhoneNumberInputComponent.jsx`
@@ -636,7 +798,9 @@ Props:
   State:
 - Country select popover state: `open`, `searchValue`.
 
-### PlayerComponent
+### PlayerComponent (Player)
+
+Also exported as `Player` (Figma name); prefer it in new code.
 
 File: `components/v1/PlayerComponent.jsx`
 Props (controlled/uncontrolled):
@@ -669,7 +833,9 @@ Props:
 - `marginBottomShow` (boolean): Default `true`.
   State: none.
 
-### PopoverComponent
+### PopoverComponent (Popover)
+
+Also exported as `Popover` (Figma name); prefer it in new code.
 
 File: `components/v1/PopoverComponent.jsx`
 Props:
@@ -694,7 +860,9 @@ Props:
 - `...props`: Forwarded to `PopoverContent` (e.g. `onOpenAutoFocus`).
   State: none (controlled by Radix Popover when uncontrolled).
 
-### RadioGroupComponent
+### RadioGroupComponent (RadioList)
+
+Also exported as `RadioList` (Figma "Radio List"); prefer it in new code.
 
 File: `components/v1/RadioGroupComponent.jsx`
 Props:
@@ -712,7 +880,9 @@ Props:
   Renders the options in a `role="radiogroup"`.
   State: none (uses internal `useId` for unique radio names).
 
-### RangeSliderComponent
+### RangeSliderComponent (Slider)
+
+Also exported as `Slider` (Figma name); prefer it in new code.
 
 File: `components/v1/RangeSliderComponent.jsx`
 Props:
@@ -752,6 +922,41 @@ Props:
   Renders `role="progressbar"` with `aria-valuenow/min/max`. Track uses `--control-track-off`.
   State: none.
 
+### ProgressCircle
+
+Compact determinate progress for buttons, table cells and toasts.
+
+- `value` / `max` (number): Progress. Defaults `0` / `100`.
+- `size` ("small" | "medium" | "large"): 16 / 24 / 40px. Default `medium`.
+- `tone` ("brand" | "success" | "warning" | "danger"): Arc colour. Default `brand`.
+- `ariaLabel` (string): Accessible name. Default "Progress".
+
+### SelectionCard
+
+File: `components/v1/SelectionCard.jsx`
+Figma "Selection Card": a 360px clickable card with an icon tile, title and description (e.g. "Buy a phone number").
+Props:
+
+- `icon` (React.ElementType | undefined): Shown in a 42px bordered tile.
+- `title` (node): 18 SemiBold.
+- `description` (node | undefined): 14 Regular, `text-secondary`.
+- `selected` (boolean): Default `false`. `border-selected` on card and tile; sets `aria-pressed`.
+- `disabled` (boolean): Default `false`.
+- `onClick` (function | undefined).
+- `className` (string | undefined): Override width with e.g. `w-full`.
+  States: Default, Hover, Pressed, Focus, Selected, Disabled.
+
+### SecretField
+
+Read-only secret (API key, token) that is masked until the eye button is pressed.
+
+- `value` (string): The secret.
+- `label` (node): Field label.
+- `size` ("medium" | "large"): 36 / 40px. Default `medium`.
+- `showCopy` (boolean): Adds a Copy button.
+- `defaultVisible` (boolean): Start unmasked.
+- `disabled` (boolean)
+
 ### SectionHeader
 
 File: `components/v1/SectionHeader.jsx`
@@ -778,7 +983,16 @@ Props:
   State:
 - `open`.
 
-### SelectComponent
+### SelectType
+
+Toggle pill for switching a small set of types inline (`aria-pressed`).
+
+- `label` (node), `selected` (boolean), `onChange(nextSelected)`, `disabled` (boolean)
+- `dotClassName` (string): Colour for the leading dot, e.g. `bg-(--status-success-icon)`.
+
+### SelectComponent (Select)
+
+Also exported as `Select` (Figma name); prefer it in new code.
 
 File: `components/v1/SelectComponent.jsx`
 Props:
@@ -801,11 +1015,18 @@ Props:
   State:
 - `isOpen`, `isHovered`.
 
-### SideBarComponent
+### Shortcut
+
+Keyboard key hint, e.g. `<Shortcut>⌘K</Shortcut>`. 4px corners in both brands; hover fills `bg-emphasis`.
+
+### SideBarComponent (SidebarDrawer)
+
+Also exported as `SidebarDrawer` (Figma name), so it isn't confused with the app navigation sidebar.
 
 File: `components/v1/SideBarComponent.jsx`
 Props:
 
+- `size` ("default" | "wide" | undefined): Figma widths 400 / 520px. Omit to keep the older 1200px drawer.
 - `open` (boolean).
 - `onOpenChange` (function).
 - `headerDivider` (boolean).
@@ -818,15 +1039,17 @@ Props:
 ### Stepper
 
 File: `components/v1/Stepper.jsx`
-Horizontal numbered stepper. Spreads evenly when the steps fit; switches to
-fixed spacing with a horizontal scrollbar once there are many. Active step and
-the connectors up to it are highlighted white.
+Numbered or icon stepper, horizontal or vertical. Horizontal spreads evenly when
+the steps fit and switches to fixed spacing with a horizontal scrollbar once there
+are many. Done steps and the connectors up to the active step are highlighted white.
 Props:
 
-- `steps` (Array<string | { label?: string }>): one entry per step; the string / `label` is shown under the step number.
+- `steps` (Array<string | { label?: string, description?: string, icon?: React.ElementType }>): one entry per step. `description` shows in vertical only.
 - `activeIndex` (number): the currently selected step (0-based). Default `0`.
 - `onStepChange` (function): `(index) => void`, called when a step is clicked.
-- `scrollThreshold` (number): steps beyond this scroll horizontally. Default `8`.
+- `orientation` ("horizontal" | "vertical"): Default `"horizontal"`.
+- `type` ("number" | "icon"): Default `"number"`. `icon` shows each step's `icon` (default `BadgeCheck`).
+- `scrollThreshold` (number): horizontal only; steps beyond this scroll. Default `8`.
 - Renders an `<ol>`; the active step's button has `aria-current="step"` and each step is named `Step N: label`.
 - `className` (string | undefined).
   State: none.
@@ -845,6 +1068,17 @@ File: `components/v1/Skeleton.jsx`
 - `label` (string): Screen-reader text. Default `"Loading…"`.
 - `className` (string | undefined), `children`.
   Wrap a set of skeletons in one `SkeletonGroup` so it announces a single `role="status"`.
+
+### SplitButton
+
+A main action joined to a chevron that opens more actions. Use `DropdownButton` when the button only opens a menu.
+
+- `label` (node), `onClick`: The main action.
+- `type` ("primary" | "secondary" | "outlined"): Default `primary`.
+- `size` ("small" | "medium" | "large"): 24 / 32 / 40px. Default `medium`.
+- `options` (`{ id?, label, icon?, color?, disabled?, onClick }[]`): Menu items.
+- `menuLabel` (string): Accessible name of the chevron. Default "More actions".
+- `disabled`, `align`
 
 ### StatCard
 
@@ -870,7 +1104,16 @@ Props:
 - `className` (string | undefined).
   State: none.
 
-### SwitchComponent
+### SideTabs / SideTabItem
+
+Vertical tabs for settings-style pages. The active item shows the brand tab indicator on its left edge.
+
+- `SideTabs`: `items` (`{ value, label, variant?, icon?, disabled? }[]`), `value`, `onChange(value)`, `size` ("large" 28px | "medium" 24px), `ariaLabel`.
+- `SideTabItem`: `label`, `active`, `variant` ("default" | "success": green check and text), `size`, `icon` (lucide component), `disabled`, `onClick`.
+
+### SwitchComponent (Toggle)
+
+Also exported as `Toggle` (the Figma name).
 
 File: `components/v1/SwitchComponent.jsx`
 Props:
@@ -890,6 +1133,8 @@ Props:
 
 ### TabComponent
 
+Figma "Tabs". Not aliased as `Tabs`, which is the shadcn primitive from `components/ui/tabs.jsx`.
+
 File: `components/v1/TabComponent.jsx`
 Props:
 
@@ -903,6 +1148,7 @@ Props:
 ### TagChip
 
 File: `components/v1/TagChip.jsx`
+Same as `<Chip tone="neutral" />`; prefer `Chip` in new code.
 Props:
 
 - `label` (node).
@@ -911,13 +1157,16 @@ Props:
 - `className` (string | undefined).
   State: none.
 
-### ToogleSwitch
+### ToogleSwitch (ToggleSwitch)
+
+Also exported as `ToggleSwitch` / `ToggleSwitchItem` / `ToggleSwitchContext` (Figma name, typo fixed); prefer those in new code.
 
 File: `components/v1/ToogleSwitch.jsx`
 Props:
 
 - `children` (node).
 - `containerclass` (string | undefined).
+- `fullWidth` (boolean): Stretch to the container and share the width equally between items.
   State: none.
 
 ### ToogleSwitchItem
@@ -932,7 +1181,9 @@ Props:
 - `tooltip` (string | undefined): Hover tooltip; the accessible name of an icon-only item. e.g. trace view switch: `<ToogleSwitchItem Icon={ListTree} tooltip="Tree" />`.
   State: none.
 
-### ToolTipComponent
+### ToolTipComponent (Tooltip)
+
+Also exported as `Tooltip` (Figma name); prefer it in new code.
 
 File: `components/v1/ToolTipComponent.jsx`
 Props:
@@ -941,6 +1192,7 @@ Props:
 - `heading` (string | node | undefined).
 - `content` (string | node | undefined).
 - `side` ("top" | "right" | "bottom" | "left"): Default `top`.
+- `align` ("start" | "center" | "end"): Default `center`. With `side` this gives the 8 Figma positions (Top, Top start, Top end, Bottom, Bottom start, Bottom end, Left, Right).
 - `className` (string | undefined).
 - `contentClassName` (string | undefined).
 - `...props`: Passed to Radix Tooltip.
@@ -956,6 +1208,26 @@ Props:
 - `...triggerProps`: Rest.
   State: none.
 
+### UsageMeter
+
+Quota or credit use: label, usage text, bar and helper.
+
+- `label` (node): Left label, e.g. "Credits".
+- `used` / `total` (number): Bar value.
+- `usageText` (node): Right text. Default "used / total".
+- `helper` (node): Text below the bar.
+- `tone`: Overrides the automatic tone (brand, warning from 80%, danger at 100%).
+
+### Upload
+
+Dashed drop area built on `Dropzone`: upload icon, title, description and an optional hint.
+
+- `title` (node): Default "Upload files".
+- `description` (node): Default "Drag and drop or click to upload".
+- `hint` (node): Extra line, e.g. accepted formats and sizes.
+- `disabled` (boolean)
+- Any `Dropzone` prop: `accept`, `maxFiles`, `maxSize`, `minSize`, `onDrop`, `onError`, `src` (shows the chosen files).
+
 ### VideoPlayer
 
 File: `components/v1/VideoPlayer.jsx`
@@ -968,6 +1240,10 @@ Props:
 - `...props` (passed to `<video>`).
   State:
 - `isPlaying`, `currentTime`, `duration`, `playbackRate`, `isFullscreen`, `hlsError`, `volume`, `isMuted`.
+
+### Toast
+
+The toast body `toastMessage` shows, exported for static use (docs, previews). Props: `type` ("success" | "error" | "warning"), `title`, `message`, `icon`, `showXIcon`, `closeToast`. Errors use `role="alert"`, others `role="status"`. To show a real toast, call `toastMessage`.
 
 ### toastMessage (utility)
 
@@ -1145,6 +1421,9 @@ File: `components/ui/badge.jsx` (also exports `badgeVariants`)
 
 | Prop | Type | Default | Notes |
 |------|------|---------|-------|
+| `type` | `success` \| `info` \| `warning` \| `danger` \| `neutral` \| `brand` \| `neutral-inverse` \| `teal` \| `lime` \| `amber` \| `rose` | — | Figma colour family (`BADGE_TYPES`). When set, it replaces `variant` |
+| `outline` | boolean | `false` | With `type`: quiet fill + status border |
+| `rounded` | boolean | `true` | With `type`: pill, or 4px corners (`radius-fixed-sm`) in both brands |
 | `variant` | `default` \| `secondary` \| `info` \| `warning` \| `negative` \| `neutral` \| `outline` \| `positive` \| `white` \| `muted` \| `*Outline` \| `primaryWhiteLine` | `default` | Colour |
 | `size` | `default` \| `tag` | `default` | `tag`: small uppercase type tag (SESSION, TURN, LLM) |
 | `dot` | `true` \| `"after"` | — | Status dot before (or after) the label |
