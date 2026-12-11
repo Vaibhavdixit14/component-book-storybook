@@ -14,3 +14,9 @@
 @import "tailwindcss";
 
 @source "../stories/**/*.{js,jsx}";
+
+/* Keep the brand fonts; this second Tailwind root would otherwise reset them to system fonts */
+@theme {
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+}
